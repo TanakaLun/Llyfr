@@ -1,7 +1,7 @@
 [versions]
-agp = "9.5.2"
+agp = "9.5.3"
 kotlin = "2.4.21"
-miuix = "0.9.5-beta03"
+miuix = "0.9.5-rc01"
 composeBom = "2026.11.01"
 ksp = "2.3.14"
 activity = "1.13.0"

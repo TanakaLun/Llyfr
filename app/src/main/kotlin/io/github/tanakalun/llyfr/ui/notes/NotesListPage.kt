@@ -327,7 +327,7 @@ fun NotesListPage(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 12.dp),
+                        .padding(top = 12.dp, bottom = 12.dp),
                     colors = sheetCardColors(),
                 ) {
                     ArrowPreference(

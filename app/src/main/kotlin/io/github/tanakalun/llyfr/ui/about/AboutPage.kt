@@ -469,7 +469,7 @@ private fun AboutContent(
         ) {
             item {
                 Card(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 12.dp),
                     colors = sheetCardColors(),
                 ) {
                 val effectVariantOptions = listOf("OS2", "OS3")

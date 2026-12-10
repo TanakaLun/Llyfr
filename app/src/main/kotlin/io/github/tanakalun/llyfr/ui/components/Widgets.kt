@@ -7,6 +7,9 @@ import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.password as passwordSemantics
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -64,7 +67,19 @@ fun TextField(
     password: Boolean = false,
 ) {
     val state = rememberAppTextFieldState(value, onValueChange)
-    val fieldModifier = if (password) modifier.semantics { passwordSemantics() } else modifier
+    val style = LocalUiStyle.current
+    val focusRequester = remember { FocusRequester() }
+    var focused by remember { mutableStateOf(false) }
+    // The outgoing native field clears focus and collapses selection during disposal.
+    // Capture before replacing it, then restore after the new field has been attached.
+    val selectionBeforeSwitch = remember(style) { state.selection }
+    val focusedBeforeSwitch = remember(style) { focused }
+    LaunchedEffect(style) {
+        if (focusedBeforeSwitch) focusRequester.requestFocus()
+        state.edit { selection = selectionBeforeSwitch }
+    }
+    val inputModifier = modifier.focusRequester(focusRequester).onFocusChanged { focused = it.isFocused }
+    val fieldModifier = if (password) inputModifier.semantics { passwordSemantics() } else inputModifier
     val lineLimits = if (singleLine) TextFieldLineLimits.SingleLine
         else TextFieldLineLimits.MultiLine(maxHeightInLines = maxLines)
     val mask = remember(password) {

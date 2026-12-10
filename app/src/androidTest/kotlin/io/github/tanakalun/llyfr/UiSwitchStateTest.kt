@@ -40,6 +40,12 @@ class UiSwitchStateTest {
             assertEquals(1, changes)
         }
         compose.onNodeWithTag("input").performTextInputSelection(androidx.compose.ui.text.TextRange(2, 5))
+        compose.onNodeWithTag("input").assert(
+            SemanticsMatcher.expectValue(
+                androidx.compose.ui.semantics.SemanticsProperties.TextSelectionRange,
+                androidx.compose.ui.text.TextRange(2, 5),
+            ),
+        )
         compose.runOnIdle { style.value = UiStyle.Coui }
         compose.onNodeWithTag("input").assertTextContains("edited draft").assert(
             SemanticsMatcher.expectValue(

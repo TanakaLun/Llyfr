@@ -123,7 +123,7 @@ internal fun MiuixAboutPage() {
                 GlassTopAppBar(
                     title = stringResource(R.string.about),
                     isContentScrolled = collapsed,
-                    backdrop = backdrop?.miuix,
+                    backdrop = requireNotNull(backdrop).miuix,
                     scrollBehavior = topAppBarScrollBehavior.miuix,
                     expandable = false,
                     progressiveBlur = true,
@@ -296,7 +296,7 @@ private fun AboutContent(
                         if (backdrop != null) {
                             Modifier
                                 .textureBlur(
-                                    backdrop = backdrop?.miuix,
+                                    backdrop = requireNotNull(backdrop).miuix,
                                     shape = RoundedCornerShape(16.dp),
                                     blurRadius = 150f,
                                     noiseCoefficient = noiseCoefficient,
@@ -369,7 +369,7 @@ private fun AboutContent(
                                     if (backdrop != null) {
                                         Modifier
                                             .textureBlur(
-                                                backdrop = backdrop?.miuix,
+                                                backdrop = requireNotNull(backdrop).miuix,
                                                 shape = RoundedCornerShape(16.dp),
                                                 blurRadius = blurRadius,
                                                 noiseCoefficient = noiseCoefficient,
@@ -409,7 +409,7 @@ private fun AboutContent(
                                     if (backdrop != null) {
                                         Modifier
                                             .textureBlur(
-                                                backdrop = backdrop?.miuix,
+                                                backdrop = requireNotNull(backdrop).miuix,
                                                 shape = RoundedCornerShape(16.dp),
                                                 blurRadius = blurRadius,
                                                 noiseCoefficient = noiseCoefficient,

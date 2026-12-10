@@ -39,7 +39,7 @@ import io.github.tanakalun.llyfr.ui.components.Scaffold
 import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import io.github.tanakalun.llyfr.ui.components.ArrowPreference
 import io.github.tanakalun.llyfr.ui.AppTheme
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+import io.github.tanakalun.llyfr.ui.components.scrollEndHaptic
 
 @Composable
 fun LicensePage(

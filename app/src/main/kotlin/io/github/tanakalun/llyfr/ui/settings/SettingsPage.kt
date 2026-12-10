@@ -44,12 +44,10 @@ import io.github.tanakalun.llyfr.ui.components.SmallTitle
 import io.github.tanakalun.llyfr.ui.components.ArrowPreference
 import io.github.tanakalun.llyfr.ui.components.SwitchPreference
 import io.github.tanakalun.llyfr.ui.AppTheme
-import top.yukonga.miuix.kmp.theme.ThemeColorSpec
-import top.yukonga.miuix.kmp.theme.ThemePaletteStyle
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+import io.github.tanakalun.llyfr.ui.components.scrollEndHaptic
 
-private val PaletteStyleOptions = ThemePaletteStyle.entries.map { it.name }
-private val ColorSpecOptions = ThemeColorSpec.entries.map { it.name }
+private val PaletteStyleOptions = io.github.tanakalun.llyfr.ui.PaletteStyleNames
+private val ColorSpecOptions = io.github.tanakalun.llyfr.ui.ColorSpecNames
 
 @Composable
 private fun colorModeOptions(): List<String> = listOf(

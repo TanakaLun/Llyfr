@@ -86,7 +86,7 @@ import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import io.github.tanakalun.llyfr.ui.components.AppFloatingActionButton
 import io.github.tanakalun.llyfr.ui.AppTheme
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+import io.github.tanakalun.llyfr.ui.components.scrollEndHaptic
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

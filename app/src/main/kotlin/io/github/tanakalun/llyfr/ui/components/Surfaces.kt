@@ -250,9 +250,9 @@ fun AppIconButton(
 ) {
     if (isGlassEffectActive()) {
         GlassIconButton(
-            onClick = onClick,
+            onClick = { if (enabled) onClick() },
             modifier = modifier,
-            backdrop = backdrop,
+            backdrop = backdrop?.miuix,
         ) {
             Icon(
                 imageVector = icon,
@@ -319,7 +319,7 @@ fun AppNavigationBar(
             items = items.map { GlassNavigationItem(it.icon, it.label) },
             selectedIndex = selectedIndex,
             onSelect = onSelect,
-            backdrop = backdrop?.miuix,
+            backdrop = backdrop.miuix,
             modifier = modifier,
             defaultWindowInsetsPadding = defaultWindowInsetsPadding,
             visible = visible,
@@ -384,7 +384,7 @@ fun AppSegmentedTabRow(
             tabs = tabs,
             selectedIndex = selectedIndex,
             onSelect = onSelect,
-            backdrop = backdrop?.miuix,
+            backdrop = backdrop.miuix,
             modifier = modifier,
             style = GlassDefaults.style(isInDarkTheme()),
             surfaceAlpha = surfaceAlpha,

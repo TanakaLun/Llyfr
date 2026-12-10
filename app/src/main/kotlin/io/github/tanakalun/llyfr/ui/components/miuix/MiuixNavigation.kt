@@ -87,7 +87,7 @@ internal fun MiuixNavigationBar(
             },
             modifier = if (blurActive && backdrop != null) {
                 Modifier.textureBlur(
-                    backdrop = backdrop?.miuix,
+                    backdrop = requireNotNull(backdrop).miuix,
                     shape = floatingShape,
                     blurRadius = AppBlur.NAVBAR_RADIUS,
                     colors = BlurDefaults.blurColors(
@@ -117,7 +117,7 @@ internal fun MiuixNavigationBar(
     Box(
         modifier = if (blurActive && backdrop != null) {
             Modifier.textureBlur(
-                backdrop = backdrop?.miuix,
+                backdrop = requireNotNull(backdrop).miuix,
                 shape = RectangleShape,
                 blurRadius = AppBlur.NAVBAR_RADIUS,
                 colors = BlurDefaults.blurColors(

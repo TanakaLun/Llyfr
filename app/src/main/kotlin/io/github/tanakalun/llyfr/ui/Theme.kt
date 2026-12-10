@@ -135,3 +135,6 @@ data class AppTextStyles(val title1: androidx.compose.ui.text.TextStyle,
     val footnote1: androidx.compose.ui.text.TextStyle, val button: androidx.compose.ui.text.TextStyle)
 
 val LocalContentColor = androidx.compose.runtime.staticCompositionLocalOf { Color.Black }
+
+val PaletteStyleNames = top.yukonga.miuix.kmp.theme.ThemePaletteStyle.entries.map { it.name }
+val ColorSpecNames = top.yukonga.miuix.kmp.theme.ThemeColorSpec.entries.map { it.name }

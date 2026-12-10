@@ -80,7 +80,7 @@ fun BlurredBar(
     Box(
         modifier = if (enabled && !isProgressive) {
             Modifier.textureBlur(
-                backdrop = backdrop?.miuix,
+                backdrop = requireNotNull(backdrop).miuix,
                 shape = RectangleShape,
                 blurRadius = AppBlur.RADIUS,
                 colors = BlurDefaults.blurColors(
@@ -103,7 +103,7 @@ fun BlurredBar(
                             ?: 1f
                     }
                     .progressiveTextureBlur(
-                        backdrop = backdrop?.miuix,
+                        backdrop = requireNotNull(backdrop).miuix,
                         shape = RectangleShape,
                         gradient = ProgressiveBlur.Top.copy(curve = 2.2f),
                         blurRadius = AppBlur.PROGRESSIVE_RADIUS,

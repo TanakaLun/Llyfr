@@ -79,7 +79,7 @@ import top.yukonga.miuix.kmp.icon.extended.Tasks
 import io.github.tanakalun.llyfr.ui.components.AppFloatingActionButton
 import io.github.tanakalun.llyfr.ui.components.ArrowPreference
 import io.github.tanakalun.llyfr.ui.AppTheme
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+import io.github.tanakalun.llyfr.ui.components.scrollEndHaptic
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

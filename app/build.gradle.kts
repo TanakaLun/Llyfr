@@ -109,6 +109,7 @@ kotlin {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     implementation(libs.coui.ui)
     implementation(libs.coui.preference)
     implementation(libs.coui.blur)

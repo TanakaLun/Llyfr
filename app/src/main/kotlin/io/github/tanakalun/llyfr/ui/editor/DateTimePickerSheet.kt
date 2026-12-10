@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,7 +21,6 @@ import androidx.compose.ui.unit.sp
 import io.github.tanakalun.llyfr.R
 import io.github.tanakalun.llyfr.ui.components.AppBottomSheet
 import io.github.tanakalun.llyfr.ui.components.AppIconButton
-import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
 import io.github.tanakalun.llyfr.ui.components.NumberPicker
 import io.github.tanakalun.llyfr.ui.components.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons

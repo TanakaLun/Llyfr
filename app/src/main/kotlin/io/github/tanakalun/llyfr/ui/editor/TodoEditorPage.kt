@@ -46,7 +46,6 @@ import io.github.tanakalun.llyfr.data.settings.SettingsStore
 import io.github.tanakalun.llyfr.ui.components.AppIconButton
 import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
 import io.github.tanakalun.llyfr.ui.components.LocalPageBackdrop
-import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
 import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.LocalNavigator
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon

@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -38,7 +37,6 @@ import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Scaffold
 import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import io.github.tanakalun.llyfr.ui.components.ArrowPreference
-import io.github.tanakalun.llyfr.ui.AppTheme
 import io.github.tanakalun.llyfr.ui.components.scrollEndHaptic
 
 @Composable

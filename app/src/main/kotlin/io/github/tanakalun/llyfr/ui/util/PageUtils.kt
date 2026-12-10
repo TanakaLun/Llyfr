@@ -1,26 +1,23 @@
 package io.github.tanakalun.llyfr.ui.util
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
-import io.github.tanakalun.llyfr.core.PowerSaveModeTracker
-import io.github.tanakalun.llyfr.data.settings.SettingsStore
 import io.github.tanakalun.llyfr.ui.components.AppIconButton
 import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
 import io.github.tanakalun.llyfr.ui.components.Icon
 import io.github.tanakalun.llyfr.ui.components.IconButton
-import io.github.tanakalun.llyfr.ui.components.ScrollBehavior
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.glass.ChevronBackward
 import top.yukonga.miuix.kmp.icon.extended.Back
+import io.github.suqi8.coui.kmp.icon.COUIIcons
+import io.github.suqi8.coui.kmp.icon.extended.Back
+import io.github.tanakalun.llyfr.ui.LocalUiStyle
+import io.github.tanakalun.llyfr.ui.UiStyle
 import io.github.tanakalun.llyfr.ui.AppTheme
 
 @Composable
@@ -48,7 +45,7 @@ fun BackNavigationIcon(
             modifier = Modifier.graphicsLayer {
                 if (layoutDirection == LayoutDirection.Rtl) scaleX = -1f
             },
-            imageVector = MiuixIcons.Back,
+            imageVector = if (LocalUiStyle.current == UiStyle.Coui) COUIIcons.Back else MiuixIcons.Back,
             contentDescription = null,
             tint = tint,
         )

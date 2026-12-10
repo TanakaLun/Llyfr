@@ -34,7 +34,6 @@ import io.github.tanakalun.llyfr.ui.about.LicensePage
 import io.github.tanakalun.llyfr.ui.editor.ChecklistPage
 import io.github.tanakalun.llyfr.ui.editor.NoteEditorPage
 import io.github.tanakalun.llyfr.ui.editor.TodoEditorPage
-import io.github.tanakalun.llyfr.ui.components.GlassNavigationRailHost
 import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
 import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.ui.home.Home

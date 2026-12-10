@@ -52,7 +52,6 @@ import io.github.tanakalun.llyfr.ui.components.AppIconButton
 import io.github.tanakalun.llyfr.ui.components.AppSegmentedTabRow
 import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
 import io.github.tanakalun.llyfr.ui.components.sheetCardColors
-import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
 import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.util.stripMarkdown
 import io.github.tanakalun.llyfr.ui.components.layerBackdrop
@@ -396,7 +395,7 @@ AppDialogAction(
                             imageVector = MiuixIcons.Glass.Add,
                             contentDescription = stringResource(R.string.new_item),
                             modifier = Modifier.size(24.dp),
-                            tint = AppTheme.colorScheme.onSurface,
+                            tint = io.github.tanakalun.llyfr.ui.components.floatingActionContentColor(),
                         )
                     }
 

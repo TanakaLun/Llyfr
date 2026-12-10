@@ -62,8 +62,6 @@ import io.github.tanakalun.llyfr.ui.components.Icon
 import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Scaffold
 import io.github.tanakalun.llyfr.ui.components.Text
-import io.github.tanakalun.llyfr.ui.components.TextButton
-import io.github.tanakalun.llyfr.ui.components.TextButtonColors
 import io.github.tanakalun.llyfr.ui.components.TextField
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Delete
@@ -80,7 +78,6 @@ import io.github.tanakalun.llyfr.ui.components.AppIconButton
 import io.github.tanakalun.llyfr.ui.components.AppTextIconButton
 import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
 import io.github.tanakalun.llyfr.ui.components.LocalPageBackdrop
-import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
 import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import io.github.tanakalun.llyfr.ui.components.AppFloatingActionButton
@@ -175,7 +172,7 @@ fun ChecklistPage(
                             imageVector = MiuixIcons.Glass.Add,
                             contentDescription = stringResource(R.string.add_item),
                             modifier = Modifier.size(24.dp),
-                            tint = AppTheme.colorScheme.onSurface,
+                            tint = io.github.tanakalun.llyfr.ui.components.floatingActionContentColor(),
                         )
                     }
 

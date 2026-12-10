@@ -3,9 +3,7 @@ package io.github.tanakalun.llyfr.ui.components
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.*
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.*
@@ -152,3 +150,6 @@ fun AppFloatingActionButton(onClick: () -> Unit, backdrop: AppBackdrop?, modifie
         onClick = onClick, backdrop = backdrop?.miuix, modifier = modifier, content = content,
     ) else FloatingActionButton(onClick, modifier, content)
 }
+
+@Composable
+fun floatingActionContentColor(): Color = if (isGlassEffectActive()) AppTheme.colorScheme.primaryText else AppTheme.colorScheme.onPrimary

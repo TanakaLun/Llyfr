@@ -50,7 +50,33 @@ internal rich-text selection or every screen's appearance.
   themed launcher icon and modifier inspector metadata.
 - [x] Migrate native and checklist text inputs to TextFieldState; retain state outside
   native UI branches and cover external model updates, callback count and selection.
-- [ ] Verify Kotlin compilation, unit tests, lint, APK and emulator regressions on Actions.
+- [x] Verify Kotlin compilation, unit tests, lint, APK and emulator regressions on Actions.
 
 Dependency update notices are retained deliberately: this change does not upgrade unrelated
 libraries or conceal warnings using a lint baseline or global suppression.
+
+Initial warning cleanup validation revision: `15659bd`. GitHub Actions run:
+https://github.com/TanakaLun/Llyfr/actions/runs/48492676763
+
+- Debug Kotlin compilation, three compatibility unit tests, Android lint and Debug APK passed.
+- Build logs contain no Kotlin compiler warnings. Lint now reports zero errors, ten warnings,
+  and zero hints (previously 61 warnings and one hint). All ten remaining warnings are dependency
+  update notices: Lifecycle (two), SQLite (one), Miuix (five), and Coil (two). Versions remain unchanged.
+- The first emulator run passed the settings dropdown and repeated container-switch tests, but
+  exposed selection collapse when the outgoing native text field lost focus. Revision `f0c17fd`
+  captures selection/focus before native replacement and restores them after attachment.
+  Follow-up Actions: https://github.com/TanakaLun/Llyfr/actions/runs/48494258768
+
+Final warning cleanup validation revision: `f0c17fd`. Both Actions jobs passed:
+https://github.com/TanakaLun/Llyfr/actions/runs/48494258768
+
+- Kotlin compilation, three unit tests, lint and Debug APK passed again; no Kotlin compiler
+  warnings in either build or Android test compilation. Lint remains at ten dependency update
+  notices, zero errors and zero hints.
+- API 35 Pixel 6 emulator: all three instrumentation tests passed, zero failures or skips.
+  External draft updates do not echo callbacks, a user edit emits once, and native UI replacement
+  retains the selected text range. Real settings switching and the six-switch nested-container
+  draft/query/filter/scroll/effect regression also passed.
+- The emulator host logged a native memory-unmap warning during startup; the test task completed
+  successfully. This is separate from Kotlin and lint diagnostics.
+- Local Gradle was not run. The manual visual/device matrix above remains unverified.

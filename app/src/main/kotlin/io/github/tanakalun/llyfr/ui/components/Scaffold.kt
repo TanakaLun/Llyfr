@@ -2,19 +2,9 @@ package io.github.tanakalun.llyfr.ui.components
 
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.*
-import androidx.compose.ui.text.*
-import androidx.compose.ui.text.font.*
-import androidx.compose.ui.text.style.*
-import androidx.compose.ui.text.input.*
-import androidx.compose.ui.unit.*
+import androidx.compose.ui.graphics.Color
 import io.github.tanakalun.llyfr.ui.AppTheme
-
-
-
-
 
 @Composable
 fun Scaffold(
@@ -28,25 +18,25 @@ fun Scaffold(
 ) {
     val latest by rememberUpdatedState(content)
     val body = remember { movableContentOf<PaddingValues> { padding -> latest(padding) } }
-    val latesttopBar by rememberUpdatedState(topBar)
-    val stabletopBar = remember { movableContentOf { latesttopBar() } }
-    val latestbottomBar by rememberUpdatedState(bottomBar)
-    val stablebottomBar = remember { movableContentOf { latestbottomBar() } }
-    val latestfloatingActionButton by rememberUpdatedState(floatingActionButton)
-    val stablefloatingActionButton = remember { movableContentOf { latestfloatingActionButton() } }
-    val latestfloatingToolbar by rememberUpdatedState(floatingToolbar)
-    val stablefloatingToolbar = remember { movableContentOf { latestfloatingToolbar() } }
-    val latestsnackbarHost by rememberUpdatedState(snackbarHost)
-    val stablesnackbarHost = remember { movableContentOf { latestsnackbarHost() } }
+    val latestTopBar by rememberUpdatedState(topBar)
+    val stableTopBar = remember { movableContentOf { latestTopBar() } }
+    val latestBottomBar by rememberUpdatedState(bottomBar)
+    val stableBottomBar = remember { movableContentOf { latestBottomBar() } }
+    val latestFloatingActionButton by rememberUpdatedState(floatingActionButton)
+    val stableFloatingActionButton = remember { movableContentOf { latestFloatingActionButton() } }
+    val latestFloatingToolbar by rememberUpdatedState(floatingToolbar)
+    val stableFloatingToolbar = remember { movableContentOf { latestFloatingToolbar() } }
+    val latestSnackbarHost by rememberUpdatedState(snackbarHost)
+    val stableSnackbarHost = remember { movableContentOf { latestSnackbarHost() } }
     if (isCoui()) {
         io.github.tanakalun.llyfr.ui.components.coui.CouiScaffold(
-            modifier, stabletopBar, stablebottomBar, stablefloatingActionButton, stablefloatingToolbar,
-            stablesnackbarHost, containerColor, contentWindowInsets,
+            modifier, stableTopBar, stableBottomBar, stableFloatingActionButton, stableFloatingToolbar,
+            stableSnackbarHost, containerColor, contentWindowInsets,
         ) { body(it) }
     } else {
-        top.yukonga.miuix.kmp.basic.Scaffold(modifier = modifier, topBar = stabletopBar,
-            bottomBar = stablebottomBar, floatingActionButton = stablefloatingActionButton,
-            floatingToolbar = stablefloatingToolbar, snackbarHost = stablesnackbarHost,
+        top.yukonga.miuix.kmp.basic.Scaffold(modifier = modifier, topBar = stableTopBar,
+            bottomBar = stableBottomBar, floatingActionButton = stableFloatingActionButton,
+            floatingToolbar = stableFloatingToolbar, snackbarHost = stableSnackbarHost,
             containerColor = containerColor, contentWindowInsets = contentWindowInsets,
         ) { body(it) }
     }

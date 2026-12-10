@@ -64,7 +64,7 @@ import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import io.github.tanakalun.llyfr.ui.AppTheme
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
+import androidx.compose.ui.platform.LocalConfiguration
 
 @Composable
 fun TodoEditorPage(
@@ -108,7 +108,7 @@ fun TodoEditorPage(
     val readOnly = uiState.readOnly
     val backdrop = rememberSurfaceBackdrop()
     val reminderText = if (uiState.reminderAt > 0L) {
-        SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(uiState.reminderAt))
+        SimpleDateFormat("yyyy-MM-dd HH:mm", LocalConfiguration.current.locales[0]).format(Date(uiState.reminderAt))
     } else {
         stringResource(R.string.reminder_not_set)
     }

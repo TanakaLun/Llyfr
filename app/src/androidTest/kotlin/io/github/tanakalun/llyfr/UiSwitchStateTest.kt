@@ -1,6 +1,7 @@
 package io.github.tanakalun.llyfr
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
@@ -31,15 +32,15 @@ class UiSwitchStateTest {
                 Scaffold(topBar = {
                     var query by remember { mutableStateOf("search") }
                     TextField(query, { query = it }, Modifier.testTag("search"))
-                }) {
-                    Scaffold {
+                }) { outerPadding ->
+                    Scaffold(modifier = Modifier.padding(outerPadding)) { innerPadding ->
                         var draft by remember { mutableStateOf("draft") }
                         val filter by remember { mutableStateOf("todo:selected") }
                         val scroll = rememberLazyListState()
                         SideEffect { firstVisible = { scroll.firstVisibleItemIndex } }
                         LaunchedEffect(Unit) { loads++ }
                         DisposableEffect(Unit) { onDispose { disposals++ } }
-                        Column {
+                        Column(Modifier.padding(innerPadding)) {
                             TextField(draft, { draft = it }, Modifier.testTag("draft"))
                             Text(filter, Modifier.testTag("filter"))
                             LazyColumn(state = scroll, modifier = Modifier.testTag("list")) {

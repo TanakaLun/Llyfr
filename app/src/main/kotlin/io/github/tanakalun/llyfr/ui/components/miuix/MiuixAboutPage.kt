@@ -81,7 +81,6 @@ import top.yukonga.miuix.kmp.material.GlassDefaults
 import io.github.tanakalun.llyfr.ui.AppTheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
-import io.github.tanakalun.llyfr.ui.isInDarkTheme
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.graphics.BlendMode as ComposeBlendMode
 

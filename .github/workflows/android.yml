@@ -63,6 +63,19 @@ jobs:
           fi
           exit $status
 
+      - name: Record resolved runtime dependencies
+        run: ./gradlew :app:dependencies --configuration debugRuntimeClasspath --console=plain > runtime-dependencies.txt
+
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: validation-reports
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results-debug.*
+            runtime-dependencies.txt
+
       - name: Upload debug APK
         if: success()
         uses: actions/upload-artifact@v7

@@ -72,7 +72,6 @@ fun AppTheme(
                 CompositionLocalProvider(
                     androidx.compose.foundation.text.selection.LocalTextSelectionColors provides selection,
                     androidx.compose.foundation.LocalIndication provides indication,
-                    LocalContentColor provides colors.onSurface,
                     top.yukonga.miuix.kmp.theme.LocalContentColor provides colors.onSurface,
                     io.github.suqi8.coui.kmp.theme.LocalContentColor provides colors.onSurface,
                 ) { content() }
@@ -134,7 +133,13 @@ data class AppTextStyles(val title1: androidx.compose.ui.text.TextStyle,
     val body1: androidx.compose.ui.text.TextStyle, val body2: androidx.compose.ui.text.TextStyle,
     val footnote1: androidx.compose.ui.text.TextStyle, val button: androidx.compose.ui.text.TextStyle)
 
-val LocalContentColor = androidx.compose.runtime.staticCompositionLocalOf { Color.Black }
+/** Reads the active native container's content colour, including cards and buttons. */
+object LocalContentColor {
+    val current: Color
+        @Composable get() = if (LocalUiStyle.current == UiStyle.Coui)
+            io.github.suqi8.coui.kmp.theme.LocalContentColor.current
+        else top.yukonga.miuix.kmp.theme.LocalContentColor.current
+}
 
 val PaletteStyleNames = top.yukonga.miuix.kmp.theme.ThemePaletteStyle.entries.map { it.name }
 val ColorSpecNames = top.yukonga.miuix.kmp.theme.ThemeColorSpec.entries.map { it.name }

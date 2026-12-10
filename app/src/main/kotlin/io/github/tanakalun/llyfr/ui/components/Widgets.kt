@@ -13,6 +13,7 @@ import androidx.compose.ui.text.input.*
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.*
 import io.github.tanakalun.llyfr.ui.AppTheme
+import io.github.tanakalun.llyfr.ui.LocalContentColor
 import io.github.tanakalun.llyfr.ui.LocalUiStyle
 import io.github.tanakalun.llyfr.ui.UiStyle
 
@@ -20,13 +21,13 @@ import io.github.tanakalun.llyfr.ui.UiStyle
 internal fun isCoui() = LocalUiStyle.current == UiStyle.Coui
 
 @Composable
-fun Text(text: String, modifier: Modifier = Modifier, color: Color = AppTheme.colorScheme.onSurface, fontSize: TextUnit = TextUnit.Unspecified, fontStyle: FontStyle? = null, fontWeight: FontWeight? = null, fontFamily: FontFamily? = null, letterSpacing: TextUnit = TextUnit.Unspecified, textDecoration: TextDecoration? = null, textAlign: TextAlign? = null, lineHeight: TextUnit = TextUnit.Unspecified, overflow: TextOverflow = TextOverflow.Clip, softWrap: Boolean = true, maxLines: Int = Int.MAX_VALUE, minLines: Int = 1, onTextLayout: ((TextLayoutResult) -> Unit)? = null, style: TextStyle = AppTheme.textStyles.body1) {
+fun Text(text: String, modifier: Modifier = Modifier, color: Color = LocalContentColor.current, fontSize: TextUnit = TextUnit.Unspecified, fontStyle: FontStyle? = null, fontWeight: FontWeight? = null, fontFamily: FontFamily? = null, letterSpacing: TextUnit = TextUnit.Unspecified, textDecoration: TextDecoration? = null, textAlign: TextAlign? = null, lineHeight: TextUnit = TextUnit.Unspecified, overflow: TextOverflow = TextOverflow.Clip, softWrap: Boolean = true, maxLines: Int = Int.MAX_VALUE, minLines: Int = 1, onTextLayout: ((TextLayoutResult) -> Unit)? = null, style: TextStyle = AppTheme.textStyles.body1) {
     if (isCoui()) io.github.suqi8.coui.kmp.basic.Text(text = text, modifier = modifier, color = color, fontSize = fontSize, fontStyle = fontStyle, fontWeight = fontWeight, fontFamily = fontFamily, letterSpacing = letterSpacing, textDecoration = textDecoration, textAlign = textAlign, lineHeight = lineHeight, overflow = overflow, softWrap = softWrap, maxLines = maxLines, minLines = minLines, onTextLayout = onTextLayout, style = style)
     else top.yukonga.miuix.kmp.basic.Text(text = text, modifier = modifier, color = color, fontSize = fontSize, fontStyle = fontStyle, fontWeight = fontWeight, fontFamily = fontFamily, letterSpacing = letterSpacing, textDecoration = textDecoration, textAlign = textAlign, lineHeight = lineHeight, overflow = overflow, softWrap = softWrap, maxLines = maxLines, minLines = minLines, onTextLayout = onTextLayout, style = style)
 }
 
 @Composable
-fun Icon(imageVector: ImageVector, contentDescription: String?, modifier: Modifier = Modifier, tint: Color = AppTheme.colorScheme.onSurface) {
+fun Icon(imageVector: ImageVector, contentDescription: String?, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
     if (isCoui()) io.github.suqi8.coui.kmp.basic.Icon(imageVector = imageVector, contentDescription = contentDescription, modifier = modifier, tint = tint)
     else top.yukonga.miuix.kmp.basic.Icon(imageVector = imageVector, contentDescription = contentDescription, modifier = modifier, tint = tint)
 }
@@ -50,7 +51,7 @@ fun TextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier
 }
 
 @Composable
-fun Icon(painter: androidx.compose.ui.graphics.painter.Painter, contentDescription: String?, modifier: Modifier = Modifier, tint: Color = AppTheme.colorScheme.onSurface) {
+fun Icon(painter: androidx.compose.ui.graphics.painter.Painter, contentDescription: String?, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
     if (isCoui()) io.github.suqi8.coui.kmp.basic.Icon(painter, contentDescription, modifier, tint)
     else top.yukonga.miuix.kmp.basic.Icon(painter, contentDescription, modifier, tint)
 }
@@ -141,7 +142,7 @@ fun InfiniteProgressIndicator(modifier: Modifier = Modifier, color: Color = AppT
 
 @Composable
 fun Text(text: AnnotatedString, modifier: Modifier = Modifier, color: Color = Color.Unspecified, style: TextStyle = AppTheme.textStyles.body1, maxLines: Int = Int.MAX_VALUE) {
-    BasicText(text = text, modifier = modifier, style = style.merge(TextStyle(color = if (color != Color.Unspecified) color else style.color.takeOrElse { AppTheme.colorScheme.primaryText })), maxLines = maxLines)
+    BasicText(text = text, modifier = modifier, style = style.merge(TextStyle(color = if (color != Color.Unspecified) color else style.color.takeOrElse { LocalContentColor.current })), maxLines = maxLines)
 }
 
 @Composable

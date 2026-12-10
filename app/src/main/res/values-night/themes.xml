@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MiNotes" parent="android:Theme.Material.NoActionBar" />
+    <style name="Theme.MiNotes" parent="android:Theme.Material.NoActionBar">
+        <!-- 与 values/themes.xml 保持一致：splash 图标背景色补齐折角缺口 -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launcher_background</item>
+    </style>
 </resources>

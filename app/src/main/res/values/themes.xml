@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MiNotes" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.MiNotes" parent="android:Theme.Material.Light.NoActionBar">
+        <!--
+          系统 splash 只绘制 adaptive icon 的 foreground 层：当 background 层与窗口底色
+          对比度不足时会被省略，导致纸张右下角折角缺口露出窗口底色。
+          显式指定 foreground + 图标背景色，让缺口由 launcher_background 补齐。
+        -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launcher_background</item>
+    </style>
 </resources>

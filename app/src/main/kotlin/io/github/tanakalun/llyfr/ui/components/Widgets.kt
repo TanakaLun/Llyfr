@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.*
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.password as passwordSemantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -62,18 +64,19 @@ fun TextField(
     password: Boolean = false,
 ) {
     val state = rememberAppTextFieldState(value, onValueChange)
+    val fieldModifier = if (password) modifier.semantics { passwordSemantics() } else modifier
     val lineLimits = if (singleLine) TextFieldLineLimits.SingleLine
         else TextFieldLineLimits.MultiLine(maxHeightInLines = maxLines)
     val mask = remember(password) {
         if (password) OutputTransformation { replace(0, length, "•".repeat(length)) } else null
     }
     if (isCoui()) io.github.suqi8.coui.kmp.basic.TextField(
-        state = state, modifier = modifier, label = label,
+        state = state, modifier = fieldModifier, label = label,
         useLabelAsPlaceholder = useLabelAsPlaceholder, enabled = enabled, readOnly = readOnly,
         textStyle = textStyle, keyboardOptions = keyboardOptions,
         lineLimits = lineLimits, outputTransformation = mask,
     ) else top.yukonga.miuix.kmp.basic.TextField(
-        state = state, modifier = modifier, label = label,
+        state = state, modifier = fieldModifier, label = label,
         useLabelAsPlaceholder = useLabelAsPlaceholder, enabled = enabled, readOnly = readOnly,
         textStyle = textStyle, keyboardOptions = keyboardOptions,
         lineLimits = lineLimits, outputTransformation = mask,

@@ -26,15 +26,9 @@ class UiSwitchStateTest {
         val style = mutableStateOf(UiStyle.Miuix)
         val model = mutableStateOf("initial")
         var changes = 0
-        var fieldState: androidx.compose.foundation.text.input.TextFieldState? = null
         compose.setContent {
             AppTheme(uiStyle = style.value) {
-                val state = io.github.tanakalun.llyfr.ui.components.rememberAppTextFieldState(model.value) {
-                    model.value = it
-                    changes++
-                }
-                SideEffect { fieldState = state }
-                androidx.compose.foundation.text.BasicTextField(state = state, modifier = Modifier.testTag("input"))
+                TextField(model.value, { model.value = it; changes++ }, Modifier.testTag("input"))
             }
         }
         compose.runOnIdle { model.value = "loaded draft" }
@@ -44,14 +38,16 @@ class UiSwitchStateTest {
         compose.runOnIdle {
             assertEquals("edited draft", model.value)
             assertEquals(1, changes)
-            fieldState!!.edit { selection = androidx.compose.ui.text.TextRange(2, 5) }
-            style.value = UiStyle.Coui
         }
-        compose.onNodeWithTag("input").assertTextContains("edited draft")
-        compose.runOnIdle {
-            assertEquals(androidx.compose.ui.text.TextRange(2, 5), fieldState!!.selection)
-            assertEquals(1, changes)
-        }
+        compose.onNodeWithTag("input").performTextInputSelection(androidx.compose.ui.text.TextRange(2, 5))
+        compose.runOnIdle { style.value = UiStyle.Coui }
+        compose.onNodeWithTag("input").assertTextContains("edited draft").assert(
+            SemanticsMatcher.expectValue(
+                androidx.compose.ui.semantics.SemanticsProperties.TextSelectionRange,
+                androidx.compose.ui.text.TextRange(2, 5),
+            ),
+        )
+        compose.runOnIdle { assertEquals(1, changes) }
     }
 
     @Test fun repeatedSwitchKeepsDraftFiltersScrollAndEffects() {

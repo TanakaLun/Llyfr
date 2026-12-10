@@ -41,3 +41,16 @@ material sampling and power-save fallback, wide-screen layouts, rich-text editin
 search/filter/selection flows, all dialogs and time pickers, back gestures, and end-to-end backup
 import refresh. The passing state tests cover shared container retention, not every editor's
 internal rich-text selection or every screen's appearance.
+
+## Warning cleanup follow-up
+
+- [x] Read the previous lint and compiler logs and keep dependency versions unchanged.
+- [x] Fix Compose API conventions, obsolete SDK checks, SharedPreferences KTX usage,
+  plural resources in all four locales, backup extraction rules, resource cleanup,
+  themed launcher icon and modifier inspector metadata.
+- [x] Migrate native and checklist text inputs to TextFieldState; retain state outside
+  native UI branches and cover external model updates, callback count and selection.
+- [ ] Verify Kotlin compilation, unit tests, lint, APK and emulator regressions on Actions.
+
+Dependency update notices are retained deliberately: this change does not upgrade unrelated
+libraries or conceal warnings using a lint baseline or global suppression.

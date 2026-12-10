@@ -33,8 +33,6 @@
     <string name="palette_style_summary">Tone palette generation style</string>
     <string name="color_spec">Color Spec</string>
     <string name="color_spec_summary">Color specification generation</string>
-    <string name="blur_effect">Blur Effect</string>
-    <string name="blur_effect_summary">Enable backdrop blur for navigation and app bar</string>
     <string name="blur_effect_power_save">Unavailable in battery saver mode</string>
     <string name="material_effect">Material effect</string>
     <string name="material_effect_summary">Visual material for bars and cards</string>
@@ -51,10 +49,6 @@
     <string name="blur_style_progressive">Progressive</string>
     <string name="floating_navbar">Floating Navbar</string>
     <string name="floating_navbar_summary">Use a floating bottom navigation bar</string>
-    <string name="floating_navbar_style">Floating Navbar Style</string>
-    <string name="floating_navbar_style_summary">Choose the floating navbar appearance</string>
-    <string name="floating_navbar_style_default">Default</string>
-    <string name="floating_navbar_style_ios">iOS-like</string>
     <string name="navbar_position">Navbar Position</string>
     <string name="navbar_position_summary">Horizontal placement of the floating navbar</string>
     <string name="navbar_position_center">Center</string>
@@ -106,13 +100,15 @@
 
     <!-- Import dialog -->
     <string name="import_dialog_title">Import Data</string>
-    <string name="import_dialog_found">Found %1$d notes. Also overwrite settings preferences?</string>
+    <plurals name="import_dialog_found">
+        <item quantity="one">Found %1$d note. Also overwrite settings preferences?</item>
+        <item quantity="other">Found %1$d notes. Also overwrite settings preferences?</item>
+    </plurals>
     <string name="import_notes_settings">Notes + Settings</string>
     <string name="import_notes_only">Notes Only</string>
 
     <!-- Delete dialog -->
     <string name="delete_title">Delete</string>
-    <string name="delete_confirm">Delete \"%1$s\"?</string>
     <string name="delete_item_confirm">Delete this item?</string>
 
     <!-- Notes list -->
@@ -156,7 +152,6 @@
     <string name="full_size_image">Full size image</string>
 
     <!-- New item dialog -->
-    <string name="choose_item_type">Choose item type</string>
     <string name="note">Note</string>
     <string name="checklist">Checklist</string>
     <string name="new_item_note_summary">Write something down</string>
@@ -164,10 +159,15 @@
     <string name="new_item_todo_summary">One task with a reminder</string>
 
     <!-- Snackbar / export -->
-    <string name="export_success">Exported %1$d bytes successfully</string>
+    <plurals name="export_success">
+        <item quantity="one">Exported %1$d byte successfully</item>
+        <item quantity="other">Exported %1$d bytes successfully</item>
+    </plurals>
     <string name="export_failed">Export failed: %1$s — full log at %2$s</string>
-    <string name="error_generic">Error: %1$s</string>
-    <string name="imported_notes">Imported %1$d notes</string>
+    <plurals name="imported_notes">
+        <item quantity="one">Imported %1$d note</item>
+        <item quantity="other">Imported %1$d notes</item>
+    </plurals>
 
     <!-- Backup password / data security -->
     <string name="backup_wrong_password">Wrong password or corrupted backup</string>

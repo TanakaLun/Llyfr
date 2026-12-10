@@ -2,7 +2,6 @@ package io.github.tanakalun.llyfr.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
@@ -13,19 +12,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.tanakalun.llyfr.R
-import io.github.tanakalun.llyfr.ui.components.glass.AppButtonRole
-import io.github.tanakalun.llyfr.ui.components.glass.AppDialog
-import io.github.tanakalun.llyfr.ui.components.glass.AppDialogButton
-import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextField
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.components.AppButtonRole
+import io.github.tanakalun.llyfr.ui.components.AppDialog
+import io.github.tanakalun.llyfr.ui.components.AppDialogAction
+import io.github.tanakalun.llyfr.ui.components.AppDialogActions
+import io.github.tanakalun.llyfr.ui.components.InfiniteProgressIndicator
+import io.github.tanakalun.llyfr.ui.components.Text
+import io.github.tanakalun.llyfr.ui.components.TextField
+import io.github.tanakalun.llyfr.ui.AppTheme
 
 @Composable
 internal fun ExportPasswordDialog(
@@ -53,7 +53,7 @@ internal fun ExportPasswordDialog(
                 label = stringResource(R.string.backup_password_label),
                 useLabelAsPlaceholder = true,
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                password = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -63,27 +63,23 @@ internal fun ExportPasswordDialog(
                 label = stringResource(R.string.backup_password_confirm_label),
                 useLabelAsPlaceholder = true,
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                password = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth(),
             )
             if (mismatch) {
                 Text(
                     text = stringResource(R.string.backup_password_mismatch),
-                    style = MiuixTheme.textStyles.footnote1,
-                    color = MiuixTheme.colorScheme.error,
+                    style = AppTheme.textStyles.footnote1,
+                    color = AppTheme.colorScheme.error,
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                AppDialogButton(
+AppDialogActions(listOf(
+AppDialogAction(
                     text = stringResource(R.string.cancel),
                     onClick = onDismiss,
-                    modifier = Modifier.weight(1f),
-                )
-                AppDialogButton(
+                ),
+AppDialogAction(
                     text = stringResource(R.string.done),
                     onClick = {
                         if (password == confirm && password.isNotBlank()) {
@@ -92,10 +88,9 @@ internal fun ExportPasswordDialog(
                             mismatch = true
                         }
                     },
-                    modifier = Modifier.weight(1f),
                     role = AppButtonRole.Primary,
                 )
-            }
+))
         }
     }
 }
@@ -124,26 +119,21 @@ internal fun ImportPasswordDialog(
                 label = stringResource(R.string.backup_password_label),
                 useLabelAsPlaceholder = true,
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                password = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                AppDialogButton(
+AppDialogActions(listOf(
+AppDialogAction(
                     text = stringResource(R.string.cancel),
                     onClick = onDismiss,
-                    modifier = Modifier.weight(1f),
-                )
-                AppDialogButton(
+                ),
+AppDialogAction(
                     text = stringResource(R.string.done),
                     onClick = { onConfirm(password.toCharArray()) },
-                    modifier = Modifier.weight(1f),
                     role = AppButtonRole.Primary,
                 )
-            }
+))
         }
     }
 }
@@ -157,7 +147,7 @@ internal fun ImportConfirmDialog(
     AppDialog(
         show = true,
         title = stringResource(R.string.import_dialog_title),
-        summary = stringResource(R.string.import_dialog_found, count),
+        summary = pluralStringResource(R.plurals.import_dialog_found, count, count),
         onDismissRequest = onDismiss,
     ) {
         Column(
@@ -166,22 +156,21 @@ internal fun ImportConfirmDialog(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            AppDialogButton(
+AppDialogActions(listOf(
+AppDialogAction(
                 text = stringResource(R.string.import_notes_settings),
                 onClick = { onConfirm(true) },
-                modifier = Modifier.fillMaxWidth(),
                 role = AppButtonRole.Primary,
-            )
-            AppDialogButton(
+            ),
+AppDialogAction(
                 text = stringResource(R.string.import_notes_only),
                 onClick = { onConfirm(false) },
-                modifier = Modifier.fillMaxWidth(),
-            )
-            AppDialogButton(
+            ),
+AppDialogAction(
                 text = stringResource(R.string.cancel),
                 onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth(),
             )
+))
         }
     }
 }
@@ -200,12 +189,12 @@ internal fun BusyDialog(message: String) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 InfiniteProgressIndicator(
-                    color = MiuixTheme.colorScheme.primary,
+                    color = AppTheme.colorScheme.primary,
                     size = 36.dp,
                 )
                 Text(
                     text = message,
-                    style = MiuixTheme.textStyles.body1,
+                    style = AppTheme.textStyles.body1,
                     textAlign = TextAlign.Center,
                 )
             }

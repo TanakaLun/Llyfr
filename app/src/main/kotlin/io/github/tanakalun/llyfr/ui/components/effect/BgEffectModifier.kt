@@ -1,6 +1,7 @@
 package io.github.tanakalun.llyfr.ui.components.effect
 
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
@@ -47,6 +48,17 @@ private data class BgEffectElement(
     val colorStage: () -> Float,
     val alpha: () -> Float,
 ) : ModifierNodeElement<BgEffectNode>() {
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "bgEffectDraw"
+        properties["preset"] = preset
+        properties["deviceType"] = deviceType
+        properties["isDarkTheme"] = isDarkTheme
+        properties["surface"] = surface
+        properties["effectBackground"] = effectBackground
+        properties["isFullSize"] = isFullSize
+        properties["playing"] = playing
+    }
 
     override fun create(): BgEffectNode = BgEffectNode(
         painter = painter,

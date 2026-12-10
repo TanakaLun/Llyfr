@@ -44,6 +44,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.tanakalun.llyfr"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 33
         targetSdk = 37
         versionCode = 45
@@ -109,6 +110,15 @@ kotlin {
 }
 
 dependencies {
+    testImplementation(libs.junit)
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.test.runner)
+    debugImplementation(libs.compose.ui.test.manifest)
+    implementation(libs.coui.ui)
+    implementation(libs.coui.preference)
+    implementation(libs.coui.blur)
+    implementation(libs.coui.icons)
     implementation(libs.core)
     implementation(libs.core.splashscreen)
     implementation(libs.miuix.ui)

@@ -21,7 +21,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import io.github.tanakalun.llyfr.ui.components.rememberAppTextFieldState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -57,35 +58,32 @@ import io.github.tanakalun.llyfr.data.model.Note
 import io.github.tanakalun.llyfr.data.settings.SettingsStore
 import io.github.tanakalun.llyfr.LocalNavigator
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
-import top.yukonga.miuix.kmp.basic.Checkbox
-import top.yukonga.miuix.kmp.basic.FloatingActionButton
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.basic.TextButtonColors
-import top.yukonga.miuix.kmp.basic.TextField
+import io.github.tanakalun.llyfr.ui.components.Checkbox
+import io.github.tanakalun.llyfr.ui.components.Icon
+import io.github.tanakalun.llyfr.ui.components.rememberAppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.Scaffold
+import io.github.tanakalun.llyfr.ui.components.Text
+import io.github.tanakalun.llyfr.ui.components.TextField
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Delete
 import top.yukonga.miuix.kmp.icon.extended.Lock
 import top.yukonga.miuix.kmp.icon.glass.Add
 import top.yukonga.miuix.kmp.icon.glass.Ok
 import top.yukonga.miuix.kmp.icon.extended.Unlock
-import top.yukonga.miuix.kmp.squircle.squircleBackground
-import io.github.tanakalun.llyfr.ui.components.glass.AppButtonRole
-import io.github.tanakalun.llyfr.ui.components.glass.AppDialog
-import io.github.tanakalun.llyfr.ui.components.glass.AppDialogButton
-import io.github.tanakalun.llyfr.ui.components.glass.AppIconButton
-import io.github.tanakalun.llyfr.ui.components.glass.AppTextIconButton
-import io.github.tanakalun.llyfr.ui.components.glass.AppTopAppBar
-import io.github.tanakalun.llyfr.ui.components.glass.LocalPageBackdrop
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
-import io.github.tanakalun.llyfr.ui.components.glass.rememberSurfaceBackdrop
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.glass.GlassFloatingActionButton
-import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+import io.github.tanakalun.llyfr.ui.components.appRoundedBackground
+import io.github.tanakalun.llyfr.ui.components.AppButtonRole
+import io.github.tanakalun.llyfr.ui.components.AppDialog
+import io.github.tanakalun.llyfr.ui.components.AppDialogAction
+import io.github.tanakalun.llyfr.ui.components.AppDialogActions
+import io.github.tanakalun.llyfr.ui.components.AppIconButton
+import io.github.tanakalun.llyfr.ui.components.AppTextIconButton
+import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
+import io.github.tanakalun.llyfr.ui.components.LocalPageBackdrop
+import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
+import io.github.tanakalun.llyfr.ui.components.AppFloatingActionButton
+import io.github.tanakalun.llyfr.ui.AppTheme
+import io.github.tanakalun.llyfr.ui.components.scrollEndHaptic
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -121,32 +119,8 @@ fun ChecklistPage(
     var itemToDelete by remember { mutableStateOf<CheckItem?>(null) }
 
     val backdrop = rememberSurfaceBackdrop()
-    val glass = isGlassEffectActive()
-    val topAppBarScrollBehavior = MiuixScrollBehavior()
+    val topAppBarScrollBehavior = rememberAppScrollBehavior()
 
-    AppDialog(
-        show = itemToDelete != null,
-        title = stringResource(R.string.delete_title),
-        summary = stringResource(R.string.delete_item_confirm),
-        onDismissRequest = { itemToDelete = null },
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AppDialogButton(
-                text = stringResource(R.string.cancel),
-                onClick = { itemToDelete = null },
-                modifier = Modifier.weight(1f),
-            )
-            AppDialogButton(
-                text = stringResource(R.string.delete),
-                onClick = {
-                    itemToDelete?.let { viewModel.removeItem(it.id) }
-                    itemToDelete = null
-                },
-                modifier = Modifier.weight(1f),
-                role = AppButtonRole.Destructive,
-            )
-        }
-    }
 
     CompositionLocalProvider(LocalPageBackdrop provides backdrop) {
     Scaffold(
@@ -190,8 +164,8 @@ fun ChecklistPage(
         },
         floatingActionButton = {
             if (!deleteMode && !readOnly) {
-                if (glass) {
-                    GlassFloatingActionButton(
+
+                    AppFloatingActionButton(
                         onClick = { viewModel.addItem() },
                         backdrop = backdrop,
                     ) {
@@ -199,21 +173,35 @@ fun ChecklistPage(
                             imageVector = MiuixIcons.Glass.Add,
                             contentDescription = stringResource(R.string.add_item),
                             modifier = Modifier.size(24.dp),
-                            tint = MiuixTheme.colorScheme.onSurface,
+                            tint = io.github.tanakalun.llyfr.ui.components.floatingActionContentColor(),
                         )
                     }
-                } else {
-                    FloatingActionButton(onClick = { viewModel.addItem() }) {
-                        Icon(
-                            imageVector = MiuixIcons.Glass.Add,
-                            contentDescription = stringResource(R.string.add_item),
-                            tint = MiuixTheme.colorScheme.onPrimary,
-                        )
-                    }
-                }
+
             }
         },
     ) { scaffoldPadding ->
+    AppDialog(
+        show = itemToDelete != null,
+        title = stringResource(R.string.delete_title),
+        summary = stringResource(R.string.delete_item_confirm),
+        onDismissRequest = { itemToDelete = null },
+    ) {
+AppDialogActions(listOf(
+AppDialogAction(
+                text = stringResource(R.string.cancel),
+                onClick = { itemToDelete = null },
+            ),
+AppDialogAction(
+                text = stringResource(R.string.delete),
+                onClick = {
+                    itemToDelete?.let { viewModel.removeItem(it.id) }
+                    itemToDelete = null
+                },
+                role = AppButtonRole.Destructive,
+            )
+))
+    }
+
         val topPadding = scaffoldPadding.calculateTopPadding()
         val bottomPadding = scaffoldPadding.calculateBottomPadding()
 
@@ -243,8 +231,8 @@ fun ChecklistPage(
                 ),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val defaultSwatch = MiuixTheme.colorScheme.surfaceContainer
-                val outlineColor = MiuixTheme.colorScheme.outline
+                val defaultSwatch = AppTheme.colorScheme.surfaceContainer
+                val outlineColor = AppTheme.colorScheme.outline
                 val swatchColors = remember(defaultSwatch) {
                     listOf(defaultSwatch) + Note.COLORS.map { Color(it) }
                 }
@@ -259,7 +247,7 @@ fun ChecklistPage(
                                 if (selected) {
                                     Modifier.border(
                                         width = 2.dp,
-                                        color = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                        color = AppTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                                         shape = CircleShape,
                                     )
                                 } else {
@@ -285,7 +273,7 @@ fun ChecklistPage(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 8.dp),
-                textStyle = MiuixTheme.textStyles.title1.copy(
+                textStyle = AppTheme.textStyles.title1.copy(
                     fontSize = 22.sp,
                 ),
                 label = stringResource(R.string.title_field),
@@ -310,8 +298,8 @@ fun ChecklistPage(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .squircleBackground(
-                                color = MiuixTheme.colorScheme.secondaryContainer,
+                            .appRoundedBackground(
+                                color = AppTheme.colorScheme.secondaryContainer,
                                 cornerRadius = 16.dp,
                             )
                             .combinedClickable(
@@ -337,9 +325,11 @@ fun ChecklistPage(
 
                         Spacer(modifier = Modifier.padding(start = 6.dp))
 
+                        val textState = rememberAppTextFieldState(item.text) {
+                            if (!readOnly) viewModel.updateItemText(item.id, it)
+                        }
                         BasicTextField(
-                            value = item.text,
-                            onValueChange = { if (!readOnly) viewModel.updateItemText(item.id, it) },
+                            state = textState,
                             readOnly = readOnly,
                             enabled = !readOnly,
                             modifier = Modifier
@@ -347,20 +337,20 @@ fun ChecklistPage(
                                 .focusRequester(focusRequester),
                             textStyle = TextStyle(
                                 fontSize = 16.sp,
-                                color = MiuixTheme.colorScheme.onSurface,
+                                color = AppTheme.colorScheme.onSurface,
                             ),
-                            cursorBrush = SolidColor(MiuixTheme.colorScheme.primary),
-                            singleLine = true,
+                            cursorBrush = SolidColor(AppTheme.colorScheme.primary),
+                            lineLimits = TextFieldLineLimits.SingleLine,
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                            keyboardActions = KeyboardActions(
-                                onNext = {
-                                    if (SettingsStore.enterCreatesItem) {
-                                        viewModel.addItem()
-                                        focusManager.clearFocus()
-                                    }
-                                },
-                            ),
-                            decorationBox = { innerTextField ->
+                            onKeyboardAction = { performDefaultAction ->
+                                if (SettingsStore.enterCreatesItem) {
+                                    viewModel.addItem()
+                                    focusManager.clearFocus()
+                                } else {
+                                    performDefaultAction()
+                                }
+                            },
+                            decorator = { innerTextField ->
                                 Box(
                                     contentAlignment = Alignment.CenterStart,
                                     modifier = Modifier.height(44.dp),
@@ -373,7 +363,7 @@ fun ChecklistPage(
                                             ),
                                             style = TextStyle(
                                                 fontSize = 16.sp,
-                                                color = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                                                color = AppTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                             ),
                                         )
                                     }
@@ -389,7 +379,7 @@ fun ChecklistPage(
                                 icon = MiuixIcons.Delete,
                                 contentDescription = stringResource(R.string.delete),
                                 onClick = { itemToDelete = item },
-                                tint = MiuixTheme.colorScheme.error,
+                                tint = AppTheme.colorScheme.error,
                             )
                         }
                     }

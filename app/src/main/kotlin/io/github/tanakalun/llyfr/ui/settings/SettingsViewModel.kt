@@ -82,7 +82,7 @@ class SettingsViewModel(
         viewModelScope.launch {
             try {
                 val result = backupService.export(uri, password)
-                _messages.emit(appContext.getString(R.string.export_success, result.bytes))
+                _messages.emit(appContext.resources.getQuantityString(R.plurals.export_success, result.bytes, result.bytes))
             } catch (e: Exception) {
                 val report = errorReporter.report("LlyfrBackup", e, uri)
                 _messages.emit(
@@ -146,7 +146,7 @@ class SettingsViewModel(
         viewModelScope.launch {
             try {
                 val result = backupService.import(dialog.bytes, password, overwriteSettings)
-                _messages.emit(appContext.getString(R.string.imported_notes, result.imported))
+                _messages.emit(appContext.resources.getQuantityString(R.plurals.imported_notes, result.imported, result.imported))
             } catch (e: Exception) {
                 val report = errorReporter.report("LlyfrBackup", e, null)
                 _messages.emit(appContext.getString(R.string.export_failed, report.message, report.logPath ?: ""))
@@ -162,6 +162,9 @@ class SettingsViewModel(
         if (dialog is BackupDialogState.ImportConfirm) dialog.password?.fill('\u0000')
         _uiState.update { it.copy(backupDialog = BackupDialogState.None) }
     }
+
+    fun updateUiStyle(value: io.github.tanakalun.llyfr.ui.UiStyle) = SettingsStore.updateUiStyle(value)
+    fun updateCouiMaterialBlur(value: Boolean) = SettingsStore.updateCouiMaterialBlur(value)
 
     fun updateColorMode(value: Int) = SettingsStore.updateColorMode(value)
     fun updateKeyColorIndex(value: Int) = SettingsStore.updateKeyColorIndex(value)

@@ -43,29 +43,28 @@ import io.github.tanakalun.llyfr.core.LocalOnBackSink
 import io.github.tanakalun.llyfr.data.model.Note
 import io.github.tanakalun.llyfr.data.reminder.ReminderNotifier
 import io.github.tanakalun.llyfr.data.settings.SettingsStore
-import io.github.tanakalun.llyfr.ui.components.glass.AppIconButton
-import io.github.tanakalun.llyfr.ui.components.glass.AppTopAppBar
-import io.github.tanakalun.llyfr.ui.components.glass.LocalPageBackdrop
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
-import io.github.tanakalun.llyfr.ui.components.glass.rememberSurfaceBackdrop
+import io.github.tanakalun.llyfr.ui.components.AppIconButton
+import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
+import io.github.tanakalun.llyfr.ui.components.LocalPageBackdrop
+import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.LocalNavigator
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
 import io.github.tanakalun.llyfr.ui.util.adaptiveContentWindowInsets
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextField
+import io.github.tanakalun.llyfr.ui.components.Card
+import io.github.tanakalun.llyfr.ui.components.Icon
+import io.github.tanakalun.llyfr.ui.components.Scaffold
+import io.github.tanakalun.llyfr.ui.components.Text
+import io.github.tanakalun.llyfr.ui.components.TextField
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Lock
 import top.yukonga.miuix.kmp.icon.glass.Ok
 import top.yukonga.miuix.kmp.icon.extended.Alarm
 import top.yukonga.miuix.kmp.icon.extended.Unlock
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
+import io.github.tanakalun.llyfr.ui.AppTheme
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
+import androidx.compose.ui.platform.LocalConfiguration
 
 @Composable
 fun TodoEditorPage(
@@ -109,7 +108,7 @@ fun TodoEditorPage(
     val readOnly = uiState.readOnly
     val backdrop = rememberSurfaceBackdrop()
     val reminderText = if (uiState.reminderAt > 0L) {
-        SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(uiState.reminderAt))
+        SimpleDateFormat("yyyy-MM-dd HH:mm", LocalConfiguration.current.locales[0]).format(Date(uiState.reminderAt))
     } else {
         stringResource(R.string.reminder_not_set)
     }
@@ -169,8 +168,8 @@ fun TodoEditorPage(
                 ),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val defaultSwatch = MiuixTheme.colorScheme.surfaceContainer
-                val outlineColor = MiuixTheme.colorScheme.outline
+                val defaultSwatch = AppTheme.colorScheme.surfaceContainer
+                val outlineColor = AppTheme.colorScheme.outline
                 val swatchColors = remember(defaultSwatch) {
                     listOf(defaultSwatch) + Note.COLORS.map { Color(it) }
                 }
@@ -185,7 +184,7 @@ fun TodoEditorPage(
                                 if (selected) {
                                     Modifier.border(
                                         width = 2.dp,
-                                        color = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                        color = AppTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                                         shape = CircleShape,
                                     )
                                 } else {
@@ -211,7 +210,7 @@ fun TodoEditorPage(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 8.dp),
-                textStyle = MiuixTheme.textStyles.title1.copy(
+                textStyle = AppTheme.textStyles.title1.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 22.sp,
                 ),
@@ -244,25 +243,25 @@ fun TodoEditorPage(
                     Icon(
                         imageVector = MiuixIcons.Alarm,
                         contentDescription = null,
-                        tint = MiuixTheme.colorScheme.primary,
+                        tint = AppTheme.colorScheme.primary,
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.reminder_time),
-                            style = MiuixTheme.textStyles.body1,
-                            color = MiuixTheme.colorScheme.onSurface,
+                            style = AppTheme.textStyles.body1,
+                            color = AppTheme.colorScheme.onSurface,
                         )
                         Text(
                             text = reminderText,
-                            style = MiuixTheme.textStyles.body1,
-                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                            style = AppTheme.textStyles.body1,
+                            color = AppTheme.colorScheme.onSurfaceVariantSummary,
                         )
                     }
                     if (!readOnly) {
                         Text(
                             text = stringResource(R.string.set_reminder),
-                            style = MiuixTheme.textStyles.body1,
-                            color = MiuixTheme.colorScheme.primary,
+                            style = AppTheme.textStyles.body1,
+                            color = AppTheme.colorScheme.primary,
                         )
                     }
                 }

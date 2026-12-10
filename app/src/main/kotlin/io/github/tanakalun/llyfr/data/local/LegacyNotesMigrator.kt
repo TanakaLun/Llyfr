@@ -1,5 +1,6 @@
 package io.github.tanakalun.llyfr.data.local
 
+import androidx.core.content.edit
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import io.github.tanakalun.llyfr.data.crypto.NoteCipher
@@ -21,7 +22,7 @@ object LegacyNotesMigrator {
 
     fun markMigrated(context: Context) {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit().putBoolean(KEY_MIGRATED, true).apply()
+            .edit { putBoolean(KEY_MIGRATED, true) }
     }
 
     fun isMigrated(context: Context): Boolean =

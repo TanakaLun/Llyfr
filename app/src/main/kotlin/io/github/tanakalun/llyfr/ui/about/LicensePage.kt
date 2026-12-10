@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -27,19 +26,18 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.tanakalun.llyfr.LocalNavigator
 import io.github.tanakalun.llyfr.ui.util.adaptiveContentWindowInsets
 import io.github.tanakalun.llyfr.R
-import io.github.tanakalun.llyfr.ui.components.glass.AppTopAppBar
-import io.github.tanakalun.llyfr.ui.components.glass.LocalPageBackdrop
-import io.github.tanakalun.llyfr.ui.components.glass.rememberSurfaceBackdrop
+import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
+import io.github.tanakalun.llyfr.ui.components.LocalPageBackdrop
+import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.LocalIsWideScreen
 import io.github.tanakalun.llyfr.core.AppViewModelFactory
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+import io.github.tanakalun.llyfr.ui.components.Card
+import io.github.tanakalun.llyfr.ui.components.rememberAppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.Scaffold
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
+import io.github.tanakalun.llyfr.ui.components.ArrowPreference
+import io.github.tanakalun.llyfr.ui.components.scrollEndHaptic
 
 @Composable
 fun LicensePage(
@@ -49,7 +47,7 @@ fun LicensePage(
     val isWideScreen = LocalIsWideScreen.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val backdrop = rememberSurfaceBackdrop()
-    val topAppBarScrollBehavior = MiuixScrollBehavior()
+    val topAppBarScrollBehavior = rememberAppScrollBehavior()
 
     CompositionLocalProvider(LocalPageBackdrop provides backdrop) {
     Scaffold(

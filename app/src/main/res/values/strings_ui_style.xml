@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_style">UI style</string>
+    <string name="coui_material_none">None</string>
+    <string name="coui_material_blur">COUI material blur</string>
+</resources>

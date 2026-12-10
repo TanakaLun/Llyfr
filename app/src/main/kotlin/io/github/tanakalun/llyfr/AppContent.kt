@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -32,9 +34,8 @@ import io.github.tanakalun.llyfr.ui.about.LicensePage
 import io.github.tanakalun.llyfr.ui.editor.ChecklistPage
 import io.github.tanakalun.llyfr.ui.editor.NoteEditorPage
 import io.github.tanakalun.llyfr.ui.editor.TodoEditorPage
-import io.github.tanakalun.llyfr.ui.components.glass.GlassNavigationRailHost
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
-import io.github.tanakalun.llyfr.ui.components.glass.rememberSurfaceBackdrop
+import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
+import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.ui.home.Home
 import io.github.tanakalun.llyfr.ui.home.MainPagerState
 import io.github.tanakalun.llyfr.ui.home.rememberMainPagerState
@@ -44,14 +45,9 @@ import io.github.tanakalun.llyfr.ui.util.shouldExpandNavigationRail
 import io.github.tanakalun.llyfr.ui.util.shouldShowSplitPane
 import io.github.tanakalun.llyfr.ui.util.RequestNotificationPermissionOnStart
 import io.github.tanakalun.llyfr.ui.viewer.ImageViewerPage
-import top.yukonga.miuix.kmp.basic.NavigationItem
-import top.yukonga.miuix.kmp.basic.NavigationRail
-import top.yukonga.miuix.kmp.basic.NavigationRailItem
-import top.yukonga.miuix.kmp.basic.NavigationRailValue
-import top.yukonga.miuix.kmp.basic.rememberNavigationRailState
-import top.yukonga.miuix.kmp.glass.GlassNavigationRailDefaults
-import top.yukonga.miuix.kmp.blur.LayerBackdrop
-import top.yukonga.miuix.kmp.blur.layerBackdrop
+import io.github.tanakalun.llyfr.ui.components.NavigationItem
+import io.github.tanakalun.llyfr.ui.components.AppBackdrop
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Notes
 import top.yukonga.miuix.kmp.icon.extended.Settings
@@ -62,7 +58,7 @@ import top.yukonga.miuix.kmp.nav.core.rememberNavBackStack
 import top.yukonga.miuix.kmp.nav.core.rememberNavSystemCornerRadius
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeDirection
 import top.yukonga.miuix.kmp.nav.transition.NavTransitions
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.AppTheme
 import top.yukonga.miuix.kmp.utils.WindowNavigationEventScope
 
 val LocalNavigator = staticCompositionLocalOf<Navigator> { error("No navigator found") }
@@ -108,7 +104,7 @@ fun AppContent(
     val glassRail = isGlassEffectActive()
 
     val navCornerRadius = if (isWideScreen) 0.dp else rememberNavSystemCornerRadius()
-    val backdropColor = MiuixTheme.colorScheme.surface
+    val backdropColor = AppTheme.colorScheme.surface
 
     val effects = remember(navCornerRadius, backdropColor) {
         NavDisplayEffects(
@@ -141,7 +137,7 @@ fun AppContent(
         CompositionLocalProvider(
             LocalOnBackSink provides { currentBack = it },
         ) {
-            val navContent: @Composable () -> Unit = {
+            val currentNavContent by rememberUpdatedState<@Composable () -> Unit> {
                 // 从平台 view tree 桥接 back dispatcher：缺失时 miuix-nav 的 PredictiveBackHandler 会
                 // 因 LocalNavigationEventDispatcherOwner 为 null 而 inert（预测性返回完全失效）。
                 WindowNavigationEventScope {
@@ -189,12 +185,14 @@ fun AppContent(
                 }
             }
 
+            val navContent = remember { movableContentOf { currentNavContent() } }
+
             if (isWideScreen && glassRail) {
                 // 对齐 example：内容铺满整窗，玻璃 rail 作为悬浮层叠在上面。
                 // GlassNavigationRail 的根节点是 fillMaxSize，放进 Row 会吃掉全部宽度，
                 // 把 NavDisplay 挤成 0 宽，导致宽屏下整屏渲染不出来。
                 val railStartInset = if (expandRail) {
-                    GlassNavigationRailDefaults.Margin + GlassNavigationRailDefaults.ExpandedWidth
+                    io.github.tanakalun.llyfr.ui.components.GlassRailContentInset
                 } else {
                     0.dp
                 }
@@ -257,45 +255,16 @@ private fun PersistentNavigationRail(
     mainPagerState: MainPagerState,
     navigator: Navigator,
     expandRail: Boolean,
-    backdrop: LayerBackdrop?,
+    backdrop: AppBackdrop?,
     modifier: Modifier = Modifier,
 ) {
-    if (isGlassEffectActive()) {
-        GlassNavigationRailHost(
-            items = navigationItems,
-            selectedIndex = mainPagerState.selectedPage,
-            onSelect = { index ->
-                while (navigator.backStackSize() > 1) navigator.pop()
-                mainPagerState.animateToPage(index)
-            },
-            backdrop = backdrop,
-            expandRail = expandRail,
-            modifier = modifier,
-        )
-        return
-    }
-    val railState = rememberNavigationRailState(
-        initialValue = if (expandRail) NavigationRailValue.Expanded else NavigationRailValue.Collapsed,
+    io.github.tanakalun.llyfr.ui.components.AppNavigationRail(
+        navigationItems, mainPagerState.selectedPage,
+        onSelect = { index ->
+            while (navigator.backStackSize() > 1) navigator.pop()
+            mainPagerState.animateToPage(index)
+        }, expandRail = expandRail, backdrop = backdrop, modifier = modifier,
     )
-    LaunchedEffect(expandRail) {
-        if (expandRail) railState.expand() else railState.collapse()
-    }
-    NavigationRail(
-        state = railState,
-        modifier = modifier,
-    ) {
-        navigationItems.forEachIndexed { index, item ->
-            NavigationRailItem(
-                selected = mainPagerState.selectedPage == index,
-                onClick = {
-                    while (navigator.backStackSize() > 1) navigator.pop()
-                    mainPagerState.animateToPage(index)
-                },
-                icon = item.icon,
-                label = item.label,
-            )
-        }
-    }
 }
 
 @Composable

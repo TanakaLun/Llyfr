@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,15 +19,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.tanakalun.llyfr.R
-import io.github.tanakalun.llyfr.ui.components.glass.AppBottomSheet
-import io.github.tanakalun.llyfr.ui.components.glass.AppIconButton
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
-import top.yukonga.miuix.kmp.basic.NumberPicker
-import top.yukonga.miuix.kmp.basic.Text
+import io.github.tanakalun.llyfr.ui.components.AppBottomSheet
+import io.github.tanakalun.llyfr.ui.components.AppIconButton
+import io.github.tanakalun.llyfr.ui.components.NumberPicker
+import io.github.tanakalun.llyfr.ui.components.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.glass.Close
 import top.yukonga.miuix.kmp.icon.glass.Ok
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.AppTheme
 import java.util.Calendar
 
 /**
@@ -144,7 +142,7 @@ fun DateTimePickerSheet(
                     text = ":",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                    color = AppTheme.colorScheme.onSurfaceVariantSummary,
                 )
                 NumberPicker(
                     value = minute,
@@ -166,6 +164,6 @@ private fun UnitLabel(text: String) {
         text = text,
         fontSize = 15.sp,
         fontWeight = FontWeight.Medium,
-        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+        color = AppTheme.colorScheme.onSurfaceVariantSummary,
     )
 }

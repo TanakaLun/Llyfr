@@ -33,7 +33,7 @@ data class NotesListUiState(
     val selectedIds: Set<String> = emptySet(),
 )
 
-@OptIn(ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalCoroutinesApi::class, kotlinx.coroutines.FlowPreview::class)
 class NotesListViewModel(
     private val repo: NoteRepository,
     savedStateHandle: SavedStateHandle,

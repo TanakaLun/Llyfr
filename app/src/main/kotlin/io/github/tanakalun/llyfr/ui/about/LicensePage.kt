@@ -33,7 +33,7 @@ import io.github.tanakalun.llyfr.LocalIsWideScreen
 import io.github.tanakalun.llyfr.core.AppViewModelFactory
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
 import io.github.tanakalun.llyfr.ui.components.Card
-import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.rememberAppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Scaffold
 import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import io.github.tanakalun.llyfr.ui.components.ArrowPreference
@@ -47,7 +47,7 @@ fun LicensePage(
     val isWideScreen = LocalIsWideScreen.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val backdrop = rememberSurfaceBackdrop()
-    val topAppBarScrollBehavior = AppScrollBehavior()
+    val topAppBarScrollBehavior = rememberAppScrollBehavior()
 
     CompositionLocalProvider(LocalPageBackdrop provides backdrop) {
     Scaffold(

@@ -34,7 +34,7 @@ import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
 import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import io.github.tanakalun.llyfr.ui.components.PreferenceGroup
-import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.rememberAppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Scaffold
 import io.github.tanakalun.llyfr.ui.components.SmallTitle
 import io.github.tanakalun.llyfr.ui.components.ArrowPreference
@@ -107,7 +107,7 @@ fun SettingsPage(
     val isWideScreen = LocalIsWideScreen.current
     val backdrop = rememberSurfaceBackdrop()
     val powerSave by PowerSaveModeTracker.isPowerSaveMode.collectAsStateWithLifecycle()
-    val topAppBarScrollBehavior = AppScrollBehavior()
+    val topAppBarScrollBehavior = rememberAppScrollBehavior()
     val ColorModeOptions = colorModeOptions()
     val KeyColorOptions = keyColorOptions()
     val LanguageOptions = languageOptions()

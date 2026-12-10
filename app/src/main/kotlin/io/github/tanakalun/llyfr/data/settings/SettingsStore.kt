@@ -4,7 +4,7 @@ import io.github.tanakalun.llyfr.ui.UiStyle
 import android.app.LocaleManager
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
+import androidx.core.content.edit
 import android.os.LocaleList
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -119,39 +119,39 @@ object SettingsStore {
         codeBlockWrap = prefs.getBoolean(KEY_CODE_BLOCK_WRAP, true)
         encryptNotes = prefs.getBoolean(KEY_ENCRYPT_NOTES, true)
         saveOnBack = prefs.getBoolean(KEY_SAVE_ON_BACK, true)
-swipeBackEnabled = prefs.getBoolean(KEY_SWIPE_BACK, false)
+        swipeBackEnabled = prefs.getBoolean(KEY_SWIPE_BACK, false)
         reminderNotifStyle = prefs.getInt(KEY_REMINDER_NOTIF_STYLE, 0)
         language = prefs.getInt(KEY_LANGUAGE, LANG_SYSTEM)
     }
 
     fun updateUiStyle(value: UiStyle) {
         uiStyle = value
-        prefs.edit().putString("uiStyle", value.id).apply()
+        prefs.edit { putString("uiStyle", value.id) }
     }
 
     fun updateCouiMaterialBlur(value: Boolean) {
         couiMaterialBlur = value
-        prefs.edit().putBoolean("couiMaterialBlur", value).apply()
+        prefs.edit { putBoolean("couiMaterialBlur", value) }
     }
 
     fun updateColorMode(value: Int) {
         colorMode = value
-        prefs.edit().putInt(KEY_COLOR_MODE, value).apply()
+        prefs.edit { putInt(KEY_COLOR_MODE, value) }
     }
 
     fun updateKeyColorIndex(value: Int) {
         keyColorIndex = value
-        prefs.edit().putInt(KEY_KEY_COLOR_INDEX, value).apply()
+        prefs.edit { putInt(KEY_KEY_COLOR_INDEX, value) }
     }
 
     fun updatePaletteStyle(value: Int) {
         paletteStyle = value
-        prefs.edit().putInt(KEY_PALETTE_STYLE, value).apply()
+        prefs.edit { putInt(KEY_PALETTE_STYLE, value) }
     }
 
     fun updateColorSpec(value: Int) {
         colorSpec = value
-        prefs.edit().putInt(KEY_COLOR_SPEC, value).apply()
+        prefs.edit { putInt(KEY_COLOR_SPEC, value) }
     }
 
     fun updateEnableBlur(value: Boolean) {
@@ -160,85 +160,83 @@ swipeBackEnabled = prefs.getBoolean(KEY_SWIPE_BACK, false)
 
     fun updateMaterialEffect(value: Int) {
         materialEffect = value.coerceIn(EFFECT_NONE, EFFECT_GLASS)
-        prefs.edit().putInt(KEY_MATERIAL_EFFECT, materialEffect).apply()
+        prefs.edit { putInt(KEY_MATERIAL_EFFECT, materialEffect) }
     }
 
     fun updateBlurStyle(value: Int) {
         blurStyle = value
-        prefs.edit().putInt(KEY_BLUR_STYLE, value).apply()
+        prefs.edit { putInt(KEY_BLUR_STYLE, value) }
     }
 
     fun updateUseFloatingNavbar(value: Boolean) {
         useFloatingNavbar = value
-        prefs.edit().putBoolean(KEY_USE_FLOATING_NAVBAR, value).apply()
+        prefs.edit { putBoolean(KEY_USE_FLOATING_NAVBAR, value) }
     }
 
     fun updateFloatingNavbarStyle(value: Int) {
         floatingNavbarStyle = value
-        prefs.edit().putInt(KEY_FLOATING_NAVBAR_STYLE, value).apply()
+        prefs.edit { putInt(KEY_FLOATING_NAVBAR_STYLE, value) }
     }
 
     fun updateFloatingNavbarPosition(value: Int) {
         floatingNavbarPosition = value
-        prefs.edit().putInt(KEY_FLOATING_NAVBAR_POSITION, value).apply()
+        prefs.edit { putInt(KEY_FLOATING_NAVBAR_POSITION, value) }
     }
 
     fun updateShowSearchBar(value: Boolean) {
         showSearchBar = value
-        prefs.edit().putBoolean(KEY_SHOW_SEARCH_BAR, value).apply()
+        prefs.edit { putBoolean(KEY_SHOW_SEARCH_BAR, value) }
     }
 
     fun updateEnterCreatesItem(value: Boolean) {
         enterCreatesItem = value
-        prefs.edit().putBoolean(KEY_ENTER_CREATES_ITEM, value).apply()
+        prefs.edit { putBoolean(KEY_ENTER_CREATES_ITEM, value) }
     }
 
     fun updateCodeBlockWrap(value: Boolean) {
         codeBlockWrap = value
-        prefs.edit().putBoolean(KEY_CODE_BLOCK_WRAP, value).apply()
+        prefs.edit { putBoolean(KEY_CODE_BLOCK_WRAP, value) }
     }
 
     fun updateEncryptNotes(value: Boolean) {
         encryptNotes = value
-        prefs.edit().putBoolean(KEY_ENCRYPT_NOTES, value).apply()
+        prefs.edit { putBoolean(KEY_ENCRYPT_NOTES, value) }
     }
 
     fun updateSaveOnBack(value: Boolean) {
         saveOnBack = value
-        prefs.edit().putBoolean(KEY_SAVE_ON_BACK, value).apply()
+        prefs.edit { putBoolean(KEY_SAVE_ON_BACK, value) }
     }
 
     fun updateSwipeBackEnabled(value: Boolean) {
         swipeBackEnabled = value
-        prefs.edit().putBoolean(KEY_SWIPE_BACK, value).apply()
+        prefs.edit { putBoolean(KEY_SWIPE_BACK, value) }
     }
 
     fun updateReminderNotifStyle(value: Int) {
         reminderNotifStyle = value
-        prefs.edit().putInt(KEY_REMINDER_NOTIF_STYLE, value).apply()
+        prefs.edit { putInt(KEY_REMINDER_NOTIF_STYLE, value) }
     }
 
     fun updateLanguage(context: Context, value: Int) {
         language = value
-        prefs.edit().putInt(KEY_LANGUAGE, value).apply()
+        prefs.edit { putInt(KEY_LANGUAGE, value) }
         applyLocale(context)
     }
 
     private fun applyLocale(context: Context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val localeManager = context.getSystemService(LocaleManager::class.java)
-            val localeTag = when (language) {
-                LANG_EN -> "en"
-                LANG_ZH -> "zh-CN"
-                LANG_ZH_TW -> "zh-TW"
-                LANG_JA -> "ja"
-                else -> ""
-            }
-            localeManager?.applicationLocales = if (localeTag.isEmpty()) {
-                LocaleList.getEmptyLocaleList()
-            } else {
-                LocaleList.forLanguageTags(localeTag)
-            }
+        val localeManager = context.getSystemService(LocaleManager::class.java)
+        val localeTag = when (language) {
+            LANG_EN -> "en"
+            LANG_ZH -> "zh-CN"
+            LANG_ZH_TW -> "zh-TW"
+            LANG_JA -> "ja"
+            else -> ""
+        }
+        localeManager?.applicationLocales = if (localeTag.isEmpty()) {
+            LocaleList.getEmptyLocaleList()
+        } else {
+            LocaleList.forLanguageTags(localeTag)
         }
     }
 }

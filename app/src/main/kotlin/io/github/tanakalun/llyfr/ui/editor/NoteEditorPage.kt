@@ -354,7 +354,11 @@ fun NoteEditorPage(
                                         richTextStates[segment.id] = richState
                                         if (pendingFocusId == segment.id) {
                                             viewModel.consumeFocus(segment.id)
-                                            runCatching { focusRequester.requestFocus() }
+                                            try {
+                                                focusRequester.requestFocus()
+                                            } catch (_: IllegalStateException) {
+                                                // The segment can leave composition before focus is granted.
+                                            }
                                         }
                                     }
                                     LaunchedEffect(richState, linkColor) {

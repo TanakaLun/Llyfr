@@ -33,8 +33,6 @@
     <string name="palette_style_summary">トーンパレットの生成スタイル</string>
     <string name="color_spec">カラースペック</string>
     <string name="color_spec_summary">カラースペックの生成方法</string>
-    <string name="blur_effect">ぼかし効果</string>
-    <string name="blur_effect_summary">ナビゲーションバーとアプリバーに背景ぼかしを有効にする</string>
     <string name="blur_effect_power_save">省電力モードでは利用できません</string>
     <string name="material_effect">マテリアル効果</string>
     <string name="material_effect_summary">バーとカードに使う視覚マテリアル</string>
@@ -51,10 +49,6 @@
     <string name="blur_style_progressive">プログレッシブ</string>
     <string name="floating_navbar">フローティングナビバー</string>
     <string name="floating_navbar_summary">フローティング下部ナビバーを使用</string>
-    <string name="floating_navbar_style">フローティングナビバーのスタイル</string>
-    <string name="floating_navbar_style_summary">フローティングナビバーの外観を選択</string>
-    <string name="floating_navbar_style_default">デフォルト</string>
-    <string name="floating_navbar_style_ios">iOS風</string>
     <string name="navbar_position">ナビバーの位置</string>
     <string name="navbar_position_summary">フローティングナビバーの水平配置</string>
     <string name="navbar_position_center">中央</string>
@@ -105,13 +99,15 @@
 
     <!-- Import dialog -->
     <string name="import_dialog_title">データのインポート</string>
-    <string name="import_dialog_found">%1$d 件のメモが見つかりました。設定の上書きも行いますか？</string>
+    <plurals name="import_dialog_found">
+        <item quantity="one">%1$d 件のメモが見つかりました。設定の上書きも行いますか？</item>
+        <item quantity="other">%1$d 件のメモが見つかりました。設定の上書きも行いますか？</item>
+    </plurals>
     <string name="import_notes_settings">メモ + 設定</string>
     <string name="import_notes_only">メモのみ</string>
 
     <!-- Delete dialog -->
     <string name="delete_title">削除</string>
-    <string name="delete_confirm">「%1$s」を削除しますか？</string>
     <string name="delete_item_confirm">この項目を削除しますか？</string>
 
     <!-- Notes list -->
@@ -154,7 +150,6 @@
     <string name="full_size_image">フルサイズ画像</string>
 
     <!-- New item dialog -->
-    <string name="choose_item_type">種類を選択</string>
     <string name="note">メモ</string>
     <string name="checklist">チェックリスト</string>
     <string name="new_item_note_summary">思いついたことを書き留める</string>
@@ -162,10 +157,15 @@
     <string name="new_item_todo_summary">リマインダー付きのタスク 1 件</string>
 
     <!-- Snackbar / export -->
-    <string name="export_success">%1$d バイトをエクスポートしました</string>
+    <plurals name="export_success">
+        <item quantity="one">%1$d バイトをエクスポートしました</item>
+        <item quantity="other">%1$d バイトをエクスポートしました</item>
+    </plurals>
     <string name="export_failed">エクスポート失敗：%1$s — フルログ：%2$s</string>
-    <string name="error_generic">エラー：%1$s</string>
-    <string name="imported_notes">%1$d 件のメモをインポートしました</string>
+    <plurals name="imported_notes">
+        <item quantity="one">%1$d 件のメモをインポートしました</item>
+        <item quantity="other">%1$d 件のメモをインポートしました</item>
+    </plurals>
 
     <!-- Backup password / data security -->
     <string name="backup_wrong_password">パスワードが違うか、バックアップが壊れています</string>

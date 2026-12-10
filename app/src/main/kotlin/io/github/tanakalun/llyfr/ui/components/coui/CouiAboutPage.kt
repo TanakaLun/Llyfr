@@ -22,7 +22,7 @@ import io.github.tanakalun.llyfr.LocalNavigator
 import io.github.tanakalun.llyfr.LocalIsWideScreen
 import io.github.tanakalun.llyfr.R
 import io.github.tanakalun.llyfr.ui.components.Scaffold
-import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.rememberAppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
 import io.github.tanakalun.llyfr.ui.navigation.Route
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
@@ -37,7 +37,7 @@ import io.github.suqi8.coui.kmp.theme.COUITheme
 internal fun CouiAboutPage(scrollState: LazyListState, modifier: Modifier = Modifier) {
     val navigator = LocalNavigator.current
     val uriHandler = LocalUriHandler.current
-    val scroll = AppScrollBehavior()
+    val scroll = rememberAppScrollBehavior()
     val colors = COUITheme.colorScheme
     val openSource = { uriHandler.openUri("https://github.com/TanakaLun/Llyfr") }
     Scaffold(modifier = modifier,

@@ -33,8 +33,6 @@
     <string name="palette_style_summary">色調產生風格</string>
     <string name="color_spec">色彩規範</string>
     <string name="color_spec_summary">色彩規範產生方式</string>
-    <string name="blur_effect">模糊效果</string>
-    <string name="blur_effect_summary">為導覽列和頂欄啟用背景模糊</string>
     <string name="blur_effect_power_save">省電模式下不可用</string>
     <string name="material_effect">質感效果</string>
     <string name="material_effect_summary">頂欄與卡片使用的視覺材質</string>
@@ -51,10 +49,6 @@
     <string name="blur_style_progressive">漸進模糊</string>
     <string name="floating_navbar">浮動導覽列</string>
     <string name="floating_navbar_summary">使用浮動底部導覽列</string>
-    <string name="floating_navbar_style">浮動導覽列樣式</string>
-    <string name="floating_navbar_style_summary">選擇浮動導覽列外觀</string>
-    <string name="floating_navbar_style_default">預設</string>
-    <string name="floating_navbar_style_ios">類 iOS</string>
     <string name="navbar_position">導覽列位置</string>
     <string name="navbar_position_summary">浮動導覽列的水平位置</string>
     <string name="navbar_position_center">置中</string>
@@ -105,13 +99,15 @@
 
     <!-- Import dialog -->
     <string name="import_dialog_title">匯入資料</string>
-    <string name="import_dialog_found">發現 %1$d 則筆記。是否同時覆寫設定偏好？</string>
+    <plurals name="import_dialog_found">
+        <item quantity="one">發現 %1$d 則筆記。是否同時覆寫設定偏好？</item>
+        <item quantity="other">發現 %1$d 則筆記。是否同時覆寫設定偏好？</item>
+    </plurals>
     <string name="import_notes_settings">筆記 + 設定</string>
     <string name="import_notes_only">僅筆記</string>
 
     <!-- Delete dialog -->
     <string name="delete_title">刪除</string>
-    <string name="delete_confirm">刪除「%1$s」？</string>
     <string name="delete_item_confirm">刪除此項目？</string>
 
     <!-- Notes list -->
@@ -154,7 +150,6 @@
     <string name="full_size_image">全尺寸圖片</string>
 
     <!-- New item dialog -->
-    <string name="choose_item_type">選擇類型</string>
     <string name="note">筆記</string>
     <string name="checklist">清單</string>
     <string name="new_item_note_summary">隨手記錄一段文字</string>
@@ -162,10 +157,15 @@
     <string name="new_item_todo_summary">單一任務 + 提醒</string>
 
     <!-- Snackbar / export -->
-    <string name="export_success">成功匯出 %1$d 位元組</string>
+    <plurals name="export_success">
+        <item quantity="one">成功匯出 %1$d 位元組</item>
+        <item quantity="other">成功匯出 %1$d 位元組</item>
+    </plurals>
     <string name="export_failed">匯出失敗：%1$s — 完整日誌位於 %2$s</string>
-    <string name="error_generic">錯誤：%1$s</string>
-    <string name="imported_notes">已匯入 %1$d 則筆記</string>
+    <plurals name="imported_notes">
+        <item quantity="one">已匯入 %1$d 則筆記</item>
+        <item quantity="other">已匯入 %1$d 則筆記</item>
+    </plurals>
 
     <!-- Backup password / data security -->
     <string name="backup_wrong_password">密碼錯誤或備份已損壞</string>

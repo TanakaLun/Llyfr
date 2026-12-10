@@ -82,7 +82,7 @@ class SettingsViewModel(
         viewModelScope.launch {
             try {
                 val result = backupService.export(uri, password)
-                _messages.emit(appContext.getString(R.string.export_success, result.bytes))
+                _messages.emit(appContext.resources.getQuantityString(R.plurals.export_success, result.bytes, result.bytes))
             } catch (e: Exception) {
                 val report = errorReporter.report("LlyfrBackup", e, uri)
                 _messages.emit(
@@ -146,7 +146,7 @@ class SettingsViewModel(
         viewModelScope.launch {
             try {
                 val result = backupService.import(dialog.bytes, password, overwriteSettings)
-                _messages.emit(appContext.getString(R.string.imported_notes, result.imported))
+                _messages.emit(appContext.resources.getQuantityString(R.plurals.imported_notes, result.imported, result.imported))
             } catch (e: Exception) {
                 val report = errorReporter.report("LlyfrBackup", e, null)
                 _messages.emit(appContext.getString(R.string.export_failed, report.message, report.logPath ?: ""))

@@ -3,6 +3,8 @@ package io.github.tanakalun.llyfr.ui.components
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.*
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -45,9 +47,37 @@ fun NumberPicker(value: Int, onValueChange: (Int) -> Unit, modifier: Modifier = 
 }
 
 @Composable
-fun TextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier, label: String = "", useLabelAsPlaceholder: Boolean = true, enabled: Boolean = true, readOnly: Boolean = false, textStyle: TextStyle = AppTheme.textStyles.body1, keyboardOptions: KeyboardOptions = KeyboardOptions.Default, keyboardActions: KeyboardActions = KeyboardActions.Default, singleLine: Boolean = false, maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE, visualTransformation: VisualTransformation = VisualTransformation.None) {
-    if (isCoui()) io.github.suqi8.coui.kmp.basic.TextField(value = value, onValueChange = onValueChange, modifier = modifier, label = label, useLabelAsPlaceholder = useLabelAsPlaceholder, enabled = enabled, readOnly = readOnly, textStyle = textStyle, keyboardOptions = keyboardOptions, keyboardActions = keyboardActions, singleLine = singleLine, maxLines = maxLines, visualTransformation = visualTransformation)
-    else top.yukonga.miuix.kmp.basic.TextField(value = value, onValueChange = onValueChange, modifier = modifier, label = label, useLabelAsPlaceholder = useLabelAsPlaceholder, enabled = enabled, readOnly = readOnly, textStyle = textStyle, keyboardOptions = keyboardOptions, keyboardActions = keyboardActions, singleLine = singleLine, maxLines = maxLines, visualTransformation = visualTransformation)
+fun TextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    label: String = "",
+    useLabelAsPlaceholder: Boolean = true,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    textStyle: TextStyle = AppTheme.textStyles.body1,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    singleLine: Boolean = false,
+    maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
+    password: Boolean = false,
+) {
+    val state = rememberAppTextFieldState(value, onValueChange)
+    val lineLimits = if (singleLine) TextFieldLineLimits.SingleLine
+        else TextFieldLineLimits.MultiLine(maxHeightInLines = maxLines)
+    val mask = remember(password) {
+        if (password) OutputTransformation { replace(0, length, "•".repeat(length)) } else null
+    }
+    if (isCoui()) io.github.suqi8.coui.kmp.basic.TextField(
+        state = state, modifier = modifier, label = label,
+        useLabelAsPlaceholder = useLabelAsPlaceholder, enabled = enabled, readOnly = readOnly,
+        textStyle = textStyle, keyboardOptions = keyboardOptions,
+        lineLimits = lineLimits, outputTransformation = mask,
+    ) else top.yukonga.miuix.kmp.basic.TextField(
+        state = state, modifier = modifier, label = label,
+        useLabelAsPlaceholder = useLabelAsPlaceholder, enabled = enabled, readOnly = readOnly,
+        textStyle = textStyle, keyboardOptions = keyboardOptions,
+        lineLimits = lineLimits, outputTransformation = mask,
+    )
 }
 
 @Composable

@@ -155,11 +155,13 @@ class BackupService(
 
         if (overwriteSettings) {
             files[SETTINGS_FILE]?.let { data ->
-                runCatching {
+                try {
                     val settings = json.decodeFromString<BackupSettingsWrapper>(data.decodeToString()).settings
                     withContext(Dispatchers.Main) {
                         androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot { applySettings(settings) }
                     }
+                } catch (_: kotlinx.serialization.SerializationException) {
+                    // Import valid notes even when the optional settings payload cannot be decoded.
                 }
             }
         }

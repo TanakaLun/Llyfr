@@ -179,7 +179,7 @@ fun AppTopAppBar(
                     expandable = false,
                     progressiveBlur = true,
                     backdrop = backdrop?.miuix,
-                    scrollBehavior = scrollBehavior?.miuix,
+                    scrollBehavior = scrollBehavior.miuix,
                     style = GlassDefaults.style(isInDarkTheme()),
                     defaultWindowInsetsPadding = defaultWindowInsetsPadding,
                     navigationIcon = navigationIcon,
@@ -404,8 +404,8 @@ fun AppDropdownPreference(
     items: List<String>,
     selectedIndex: Int,
     onSelectedIndexChange: (Int) -> Unit,
-    backdrop: AppBackdrop? = null,
     modifier: Modifier = Modifier,
+    backdrop: AppBackdrop? = null,
     summary: String? = null,
     enabled: Boolean = true,
 ) {
@@ -446,9 +446,9 @@ enum class AppButtonRole { Normal, Primary, Destructive }
 fun AppDialog(
     show: Boolean,
     onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
     title: String? = null,
     summary: String? = null,
-    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     if (isCoui()) {
@@ -545,8 +545,8 @@ fun AppDialogButton(
 fun AppBottomSheet(
     show: Boolean,
     onDismissRequest: () -> Unit,
-    title: String? = null,
     modifier: Modifier = Modifier,
+    title: String? = null,
     insideMargin: DpSize = BottomSheetDefaults.insideMargin,
     startAction: (@Composable () -> Unit)? = null,
     endAction: (@Composable () -> Unit)? = null,

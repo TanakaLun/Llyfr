@@ -52,7 +52,7 @@ class ScrollBehavior internal constructor(
     val nestedScrollConnection get() = if (useCoui) coui.nestedScrollConnection else miuix.nestedScrollConnection
 }
 @Composable
-fun AppScrollBehavior(): ScrollBehavior {
+fun rememberAppScrollBehavior(): ScrollBehavior {
     val m = top.yukonga.miuix.kmp.basic.MiuixScrollBehavior()
     val c = io.github.suqi8.coui.kmp.basic.COUIScrollBehavior()
     val useCoui = isCoui()

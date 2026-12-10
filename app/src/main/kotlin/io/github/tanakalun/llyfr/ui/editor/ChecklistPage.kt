@@ -21,7 +21,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import io.github.tanakalun.llyfr.ui.components.rememberAppTextFieldState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -59,7 +60,7 @@ import io.github.tanakalun.llyfr.LocalNavigator
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
 import io.github.tanakalun.llyfr.ui.components.Checkbox
 import io.github.tanakalun.llyfr.ui.components.Icon
-import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.rememberAppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Scaffold
 import io.github.tanakalun.llyfr.ui.components.Text
 import io.github.tanakalun.llyfr.ui.components.TextField
@@ -118,7 +119,7 @@ fun ChecklistPage(
     var itemToDelete by remember { mutableStateOf<CheckItem?>(null) }
 
     val backdrop = rememberSurfaceBackdrop()
-    val topAppBarScrollBehavior = AppScrollBehavior()
+    val topAppBarScrollBehavior = rememberAppScrollBehavior()
 
 
     CompositionLocalProvider(LocalPageBackdrop provides backdrop) {
@@ -324,9 +325,11 @@ AppDialogAction(
 
                         Spacer(modifier = Modifier.padding(start = 6.dp))
 
+                        val textState = rememberAppTextFieldState(item.text) {
+                            if (!readOnly) viewModel.updateItemText(item.id, it)
+                        }
                         BasicTextField(
-                            value = item.text,
-                            onValueChange = { if (!readOnly) viewModel.updateItemText(item.id, it) },
+                            state = textState,
                             readOnly = readOnly,
                             enabled = !readOnly,
                             modifier = Modifier
@@ -337,17 +340,17 @@ AppDialogAction(
                                 color = AppTheme.colorScheme.onSurface,
                             ),
                             cursorBrush = SolidColor(AppTheme.colorScheme.primary),
-                            singleLine = true,
+                            lineLimits = TextFieldLineLimits.SingleLine,
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                            keyboardActions = KeyboardActions(
-                                onNext = {
-                                    if (SettingsStore.enterCreatesItem) {
-                                        viewModel.addItem()
-                                        focusManager.clearFocus()
-                                    }
-                                },
-                            ),
-                            decorationBox = { innerTextField ->
+                            onKeyboardAction = { performDefaultAction ->
+                                if (SettingsStore.enterCreatesItem) {
+                                    viewModel.addItem()
+                                    focusManager.clearFocus()
+                                } else {
+                                    performDefaultAction()
+                                }
+                            },
+                            decorator = { innerTextField ->
                                 Box(
                                     contentAlignment = Alignment.CenterStart,
                                     modifier = Modifier.height(44.dp),

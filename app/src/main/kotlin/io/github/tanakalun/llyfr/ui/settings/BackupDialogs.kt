@@ -12,9 +12,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.tanakalun.llyfr.R
@@ -53,7 +53,7 @@ internal fun ExportPasswordDialog(
                 label = stringResource(R.string.backup_password_label),
                 useLabelAsPlaceholder = true,
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                password = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -63,7 +63,7 @@ internal fun ExportPasswordDialog(
                 label = stringResource(R.string.backup_password_confirm_label),
                 useLabelAsPlaceholder = true,
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                password = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -119,7 +119,7 @@ internal fun ImportPasswordDialog(
                 label = stringResource(R.string.backup_password_label),
                 useLabelAsPlaceholder = true,
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                password = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -147,7 +147,7 @@ internal fun ImportConfirmDialog(
     AppDialog(
         show = true,
         title = stringResource(R.string.import_dialog_title),
-        summary = stringResource(R.string.import_dialog_found, count),
+        summary = pluralStringResource(R.plurals.import_dialog_found, count, count),
         onDismissRequest = onDismiss,
     ) {
         Column(

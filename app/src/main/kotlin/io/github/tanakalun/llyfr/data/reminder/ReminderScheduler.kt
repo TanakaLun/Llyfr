@@ -5,7 +5,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 
 /** 统一放 Intent extra 键名与通知频道名。 */
 object ReminderExtras {
@@ -76,11 +75,7 @@ class ReminderScheduler(private val appContext: Context) {
 
         /** Android 12+ 精确闹钟需用户在系统设置中授权，未授权时只能降级为窗口闹钟。 */
         fun canScheduleExactAlarms(context: Context): Boolean =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
-            } else {
-                true
-            }
+            context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
         /** 每个待办唯一的 data URI，保证 PendingIntent 身份不冲突。 */
         fun reminderUri(noteId: String): Uri = Uri.Builder()

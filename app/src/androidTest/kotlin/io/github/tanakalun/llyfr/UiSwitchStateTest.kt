@@ -8,7 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import io.github.tanakalun.llyfr.ui.AppTheme
 import io.github.tanakalun.llyfr.ui.UiStyle
 import io.github.tanakalun.llyfr.ui.components.Scaffold
@@ -21,6 +21,38 @@ import org.junit.Test
 /** Exercises actual native theme and nested Scaffold replacement, including state inside slots. */
 class UiSwitchStateTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun textStateSyncDoesNotEchoModelUpdatesOrLoseSelectionOnSwitch() {
+        val style = mutableStateOf(UiStyle.Miuix)
+        val model = mutableStateOf("initial")
+        var changes = 0
+        var fieldState: androidx.compose.foundation.text.input.TextFieldState? = null
+        compose.setContent {
+            AppTheme(uiStyle = style.value) {
+                val state = io.github.tanakalun.llyfr.ui.components.rememberAppTextFieldState(model.value) {
+                    model.value = it
+                    changes++
+                }
+                SideEffect { fieldState = state }
+                androidx.compose.foundation.text.BasicTextField(state = state, modifier = Modifier.testTag("input"))
+            }
+        }
+        compose.runOnIdle { model.value = "loaded draft" }
+        compose.onNodeWithTag("input").assertTextContains("loaded draft")
+        compose.runOnIdle { assertEquals(0, changes) }
+        compose.onNodeWithTag("input").performTextReplacement("edited draft")
+        compose.runOnIdle {
+            assertEquals("edited draft", model.value)
+            assertEquals(1, changes)
+            fieldState!!.edit { selection = androidx.compose.ui.text.TextRange(2, 5) }
+            style.value = UiStyle.Coui
+        }
+        compose.onNodeWithTag("input").assertTextContains("edited draft")
+        compose.runOnIdle {
+            assertEquals(androidx.compose.ui.text.TextRange(2, 5), fieldState!!.selection)
+            assertEquals(1, changes)
+        }
+    }
 
     @Test fun repeatedSwitchKeepsDraftFiltersScrollAndEffects() {
         val style = mutableStateOf(UiStyle.Miuix)

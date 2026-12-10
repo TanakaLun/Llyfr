@@ -62,7 +62,7 @@ import io.github.tanakalun.llyfr.ui.components.Icon
 import io.github.tanakalun.llyfr.ui.components.AppSearchField
 import io.github.tanakalun.llyfr.ui.components.rememberAppSearchState
 import io.github.tanakalun.llyfr.ui.components.appSearchContent
-import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.rememberAppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Scaffold
 import io.github.tanakalun.llyfr.ui.components.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
@@ -107,7 +107,7 @@ fun NotesListPage(
     var typeFilter by rememberSaveable { mutableIntStateOf(0) }
 
     val backdrop = rememberSurfaceBackdrop()
-    val topAppBarScrollBehavior = AppScrollBehavior()
+    val topAppBarScrollBehavior = rememberAppScrollBehavior()
     val contentUnderTopBar by remember(topAppBarScrollBehavior) {
         derivedStateOf {
             topAppBarScrollBehavior.contentOffset < -1f ||

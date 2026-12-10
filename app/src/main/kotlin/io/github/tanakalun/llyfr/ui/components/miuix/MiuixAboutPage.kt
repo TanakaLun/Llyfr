@@ -62,7 +62,7 @@ import io.github.tanakalun.llyfr.ui.components.effect.BgEffectBackground
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
 import io.github.tanakalun.llyfr.ui.components.Card
 import io.github.tanakalun.llyfr.ui.components.CardDefaults
-import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.rememberAppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Scaffold
 import io.github.tanakalun.llyfr.ui.components.ScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Text
@@ -88,7 +88,7 @@ import androidx.compose.ui.graphics.BlendMode as ComposeBlendMode
 internal fun MiuixAboutPage(scrollState: LazyListState) {
     val navigator = LocalNavigator.current
     val isWideScreen = LocalIsWideScreen.current
-    val topAppBarScrollBehavior = AppScrollBehavior()
+    val topAppBarScrollBehavior = rememberAppScrollBehavior()
     val lazyListState = scrollState
 
     val scrollProgress by remember {

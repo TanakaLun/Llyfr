@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Paper silhouette with transparent text lines for themed launcher icons. -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M30,18 C23.4,18 18,23.4 18,30 L18,78 C18,84.6 23.4,90 30,90 L68,90 L90,68 L90,30 C90,23.4 84.6,18 78,18 Z M32,39 C28,39 28,45 32,45 L76,45 C80,45 80,39 76,39 Z M32,52 C28,52 28,58 32,58 L76,58 C80,58 80,52 76,52 Z M32,65 C28,65 28,71 32,71 L55,71 C59,71 59,65 55,65 Z" />
+</vector>

@@ -43,27 +43,30 @@ import io.github.tanakalun.llyfr.core.AppViewModelFactory
 import io.github.tanakalun.llyfr.data.model.Note
 import io.github.tanakalun.llyfr.data.model.NoteType
 import io.github.tanakalun.llyfr.data.settings.SettingsStore
-import io.github.tanakalun.llyfr.ui.components.glass.AppBottomSheet
-import io.github.tanakalun.llyfr.ui.components.glass.AppButtonRole
-import io.github.tanakalun.llyfr.ui.components.glass.AppDialog
-import io.github.tanakalun.llyfr.ui.components.glass.AppDialogButton
-import io.github.tanakalun.llyfr.ui.components.glass.AppIconButton
-import io.github.tanakalun.llyfr.ui.components.glass.AppSegmentedTabRow
-import io.github.tanakalun.llyfr.ui.components.glass.AppTopAppBar
-import io.github.tanakalun.llyfr.ui.components.glass.sheetCardColors
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
-import io.github.tanakalun.llyfr.ui.components.glass.rememberSurfaceBackdrop
+import io.github.tanakalun.llyfr.ui.components.AppBottomSheet
+import io.github.tanakalun.llyfr.ui.components.AppButtonRole
+import io.github.tanakalun.llyfr.ui.components.AppDialog
+import io.github.tanakalun.llyfr.ui.components.AppDialogAction
+import io.github.tanakalun.llyfr.ui.components.AppDialogActions
+import io.github.tanakalun.llyfr.ui.components.AppIconButton
+import io.github.tanakalun.llyfr.ui.components.AppSegmentedTabRow
+import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
+import io.github.tanakalun.llyfr.ui.components.sheetCardColors
+import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
+import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.util.stripMarkdown
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.CardColors
-import top.yukonga.miuix.kmp.basic.CardDefaults
-import top.yukonga.miuix.kmp.basic.FloatingActionButton
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.InputField
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.Text
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
+import io.github.tanakalun.llyfr.ui.components.Card
+import io.github.tanakalun.llyfr.ui.components.CardColors
+import io.github.tanakalun.llyfr.ui.components.CardDefaults
+import io.github.tanakalun.llyfr.ui.components.FloatingActionButton
+import io.github.tanakalun.llyfr.ui.components.Icon
+import io.github.tanakalun.llyfr.ui.components.AppSearchField
+import io.github.tanakalun.llyfr.ui.components.rememberAppSearchState
+import io.github.tanakalun.llyfr.ui.components.appSearchContent
+import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.Scaffold
+import io.github.tanakalun.llyfr.ui.components.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.glass.Add
 import top.yukonga.miuix.kmp.icon.glass.Close
@@ -73,9 +76,9 @@ import top.yukonga.miuix.kmp.icon.extended.Pin
 import top.yukonga.miuix.kmp.icon.extended.Alarm
 import top.yukonga.miuix.kmp.icon.extended.Edit
 import top.yukonga.miuix.kmp.icon.extended.Tasks
-import top.yukonga.miuix.kmp.glass.GlassFloatingActionButton
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.components.AppFloatingActionButton
+import io.github.tanakalun.llyfr.ui.components.ArrowPreference
+import io.github.tanakalun.llyfr.ui.AppTheme
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -100,17 +103,18 @@ fun NotesListPage(
     val selectedIds = uiState.selectedIds
 
     var searchActive by remember { mutableStateOf(false) }
+    val searchState = rememberAppSearchState(searchActive)
     var showBatchDialog by remember { mutableStateOf(false) }
     var showNewDialog by remember { mutableStateOf(false) }
     var typeFilter by rememberSaveable { mutableIntStateOf(0) }
     val glass = isGlassEffectActive()
 
     val backdrop = rememberSurfaceBackdrop()
-    val topAppBarScrollBehavior = MiuixScrollBehavior()
+    val topAppBarScrollBehavior = AppScrollBehavior()
     val contentUnderTopBar by remember(topAppBarScrollBehavior) {
         derivedStateOf {
-            topAppBarScrollBehavior.state.contentOffset < -1f ||
-                topAppBarScrollBehavior.state.overscrollOffset < -1f
+            topAppBarScrollBehavior.contentOffset < -1f ||
+                topAppBarScrollBehavior.overscrollOffset < -1f
         }
     }
 
@@ -129,42 +133,6 @@ fun NotesListPage(
         }
     }
 
-    AppDialog(
-        show = showBatchDialog,
-        title = stringResource(R.string.batch_actions),
-        summary = pluralStringResource(
-            R.plurals.selected_count,
-            selectedIds.size,
-            selectedIds.size,
-        ),
-        onDismissRequest = { showBatchDialog = false },
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AppDialogButton(
-                text = stringResource(R.string.delete),
-                onClick = {
-                    viewModel.deleteSelected()
-                    showBatchDialog = false
-                },
-                modifier = Modifier.weight(1f),
-                role = AppButtonRole.Destructive,
-            )
-            AppDialogButton(
-                text = stringResource(R.string.pin),
-                onClick = {
-                    viewModel.togglePinSelected()
-                    showBatchDialog = false
-                },
-                modifier = Modifier.weight(1f),
-                role = AppButtonRole.Primary,
-            )
-        }
-        AppDialogButton(
-            text = stringResource(R.string.cancel),
-            onClick = { showBatchDialog = false },
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
 
     Scaffold(
         contentWindowInsets = adaptiveContentWindowInsets(isWideScreen),
@@ -180,6 +148,7 @@ fun NotesListPage(
                     "Llyfr"
                 },
                 backdrop = backdrop,
+                searchState = searchState,
                 defaultWindowInsetsPadding = !isWideScreen,
                 scrollBehavior = topAppBarScrollBehavior,
                 actions = {
@@ -199,7 +168,7 @@ fun NotesListPage(
                 bottomContent = {
                     Column {
                         if (SettingsStore.showSearchBar) {
-                            InputField(
+                            AppSearchField(
                                 query = searchQuery,
                                 onQueryChange = { viewModel.onQueryChange(it) },
                                 onSearch = { searchActive = false },
@@ -228,6 +197,40 @@ fun NotesListPage(
             )
         },
     ) { scaffoldPadding ->
+    AppDialog(
+        show = showBatchDialog,
+        title = stringResource(R.string.batch_actions),
+        summary = pluralStringResource(
+            R.plurals.selected_count,
+            selectedIds.size,
+            selectedIds.size,
+        ),
+        onDismissRequest = { showBatchDialog = false },
+    ) {
+AppDialogActions(listOf(
+AppDialogAction(
+                text = stringResource(R.string.delete),
+                onClick = {
+                    viewModel.deleteSelected()
+                    showBatchDialog = false
+                },
+                role = AppButtonRole.Destructive,
+            ),
+AppDialogAction(
+                text = stringResource(R.string.pin),
+                onClick = {
+                    viewModel.togglePinSelected()
+                    showBatchDialog = false
+                },
+                role = AppButtonRole.Primary,
+            ),
+AppDialogAction(
+            text = stringResource(R.string.cancel),
+            onClick = { showBatchDialog = false },
+        )
+))
+    }
+
         val topPadding = scaffoldPadding.calculateTopPadding()
         val bottomPadding = innerPadding.calculateBottomPadding()
 
@@ -241,6 +244,7 @@ fun NotesListPage(
             ) {
             LazyColumn(
                 modifier = Modifier
+                    .appSearchContent(searchState)
                     .scrollEndHaptic()
                     .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection),
                 contentPadding = PaddingValues(
@@ -265,8 +269,8 @@ fun NotesListPage(
                                 } else {
                                     stringResource(R.string.no_notes_yet)
                                 },
-                                style = MiuixTheme.textStyles.body1,
-                                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                                style = AppTheme.textStyles.body1,
+                                color = AppTheme.colorScheme.onSurfaceVariantSummary,
                             )
                         }
                     }
@@ -383,7 +387,7 @@ fun NotesListPage(
 
             if (!selectionMode) {
                 if (glass) {
-                    GlassFloatingActionButton(
+                    AppFloatingActionButton(
                         onClick = { showNewDialog = true },
                         backdrop = backdrop,
                         modifier = Modifier
@@ -394,7 +398,7 @@ fun NotesListPage(
                             imageVector = MiuixIcons.Glass.Add,
                             contentDescription = stringResource(R.string.new_item),
                             modifier = Modifier.size(24.dp),
-                            tint = MiuixTheme.colorScheme.onSurface,
+                            tint = AppTheme.colorScheme.onSurface,
                         )
                     }
                 } else {
@@ -407,7 +411,7 @@ fun NotesListPage(
                         Icon(
                             imageVector = MiuixIcons.Glass.Add,
                             contentDescription = stringResource(R.string.new_item),
-                            tint = MiuixTheme.colorScheme.onPrimary,
+                            tint = AppTheme.colorScheme.onPrimary,
                         )
                     }
                 }
@@ -440,14 +444,14 @@ private fun NoteCard(
     val imageCountText = pluralStringResource(R.plurals.images_count, note.images.size, note.images.size)
     val cardColors = noteCardColors(note.colorIndex)
 
-    top.yukonga.miuix.kmp.basic.Card(
+    io.github.tanakalun.llyfr.ui.components.Card(
         modifier = Modifier
             .fillMaxWidth()
             .then(
                 if (selected) {
                     Modifier.border(
                         width = 2.dp,
-                        color = MiuixTheme.colorScheme.primary,
+                        color = AppTheme.colorScheme.primary,
                         shape = RoundedCornerShape(16.dp),
                     )
                 } else {
@@ -469,7 +473,7 @@ private fun NoteCard(
             ) {
                 Text(
                     text = note.title.ifBlank { untitledText },
-                    style = MiuixTheme.textStyles.title1.copy(
+                    style = AppTheme.textStyles.title1.copy(
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 17.sp,
                     ),
@@ -493,7 +497,7 @@ private fun NoteCard(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = stripMarkdown(note.content),
-                    style = MiuixTheme.textStyles.body1.copy(fontSize = 14.sp),
+                    style = AppTheme.textStyles.body1.copy(fontSize = 14.sp),
                     color = cardColors.contentColor.copy(alpha = 0.75f),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
@@ -513,7 +517,7 @@ private fun NoteCard(
                     )
                     Text(
                         text = imageCountText,
-                        style = MiuixTheme.textStyles.body1.copy(fontSize = 12.sp),
+                        style = AppTheme.textStyles.body1.copy(fontSize = 12.sp),
                         color = cardColors.contentColor.copy(alpha = 0.75f),
                     )
                 }
@@ -521,7 +525,7 @@ private fun NoteCard(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = dateFormat.format(Date(note.updatedAt)),
-                style = MiuixTheme.textStyles.footnote1,
+                style = AppTheme.textStyles.footnote1,
                 color = cardColors.contentColor.copy(alpha = 0.55f),
             )
         }
@@ -541,14 +545,14 @@ private fun ChecklistSummaryCard(
     val untitledText = stringResource(R.string.untitled)
     val cardColors = noteCardColors(note.colorIndex)
 
-    top.yukonga.miuix.kmp.basic.Card(
+    io.github.tanakalun.llyfr.ui.components.Card(
         modifier = Modifier
             .fillMaxWidth()
             .then(
                 if (selected) {
                     Modifier.border(
                         width = 2.dp,
-                        color = MiuixTheme.colorScheme.primary,
+                        color = AppTheme.colorScheme.primary,
                         shape = RoundedCornerShape(16.dp),
                     )
                 } else {
@@ -579,12 +583,12 @@ private fun ChecklistSummaryCard(
                         tint = if (Note.colorHexOrNull(note.colorIndex) != null) {
                             cardColors.contentColor
                         } else {
-                            MiuixTheme.colorScheme.primary
+                            AppTheme.colorScheme.primary
                         },
                     )
                     Text(
                         text = note.title.ifBlank { untitledText },
-                        style = MiuixTheme.textStyles.title1.copy(
+                        style = AppTheme.textStyles.title1.copy(
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 17.sp,
                         ),
@@ -608,14 +612,14 @@ private fun ChecklistSummaryCard(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = "$checkedCount / $totalCount",
-                    style = MiuixTheme.textStyles.body1.copy(fontSize = 14.sp),
+                    style = AppTheme.textStyles.body1.copy(fontSize = 14.sp),
                     color = cardColors.contentColor.copy(alpha = 0.75f),
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = dateFormat.format(Date(note.updatedAt)),
-                style = MiuixTheme.textStyles.footnote1,
+                style = AppTheme.textStyles.footnote1,
                 color = cardColors.contentColor.copy(alpha = 0.55f),
             )
         }
@@ -637,14 +641,14 @@ private fun TodoSummaryCard(
         stringResource(R.string.reminder_not_set)
     }
 
-    top.yukonga.miuix.kmp.basic.Card(
+    io.github.tanakalun.llyfr.ui.components.Card(
         modifier = Modifier
             .fillMaxWidth()
             .then(
                 if (selected) {
                     Modifier.border(
                         width = 2.dp,
-                        color = MiuixTheme.colorScheme.primary,
+                        color = AppTheme.colorScheme.primary,
                         shape = RoundedCornerShape(16.dp),
                     )
                 } else {
@@ -666,7 +670,7 @@ private fun TodoSummaryCard(
             ) {
                 Text(
                     text = note.title.ifBlank { untitledText },
-                    style = MiuixTheme.textStyles.title1.copy(
+                    style = AppTheme.textStyles.title1.copy(
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 17.sp,
                     ),
@@ -699,14 +703,14 @@ private fun TodoSummaryCard(
                 )
                 Text(
                     text = reminderText,
-                    style = MiuixTheme.textStyles.body1.copy(fontSize = 13.sp),
+                    style = AppTheme.textStyles.body1.copy(fontSize = 13.sp),
                     color = cardColors.contentColor.copy(alpha = 0.75f),
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = dateFormat.format(Date(note.updatedAt)),
-                style = MiuixTheme.textStyles.footnote1,
+                style = AppTheme.textStyles.footnote1,
                 color = cardColors.contentColor.copy(alpha = 0.55f),
             )
         }

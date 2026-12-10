@@ -47,6 +47,9 @@ jobs:
       - name: Export library definitions
         run: ./gradlew :app:exportLibraryDefinitions --console=plain
 
+      - name: Validate UI stacks
+        run: ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest :app:lintDebug --stacktrace --console=plain
+
       - name: Build debug APK
         shell: bash
         run: |

@@ -27,6 +27,7 @@ val KeyColors: List<Pair<String, Color>> = listOf(
 
 @Composable
 fun AppTheme(
+    uiStyle: UiStyle = UiStyle.Miuix,
     colorMode: Int = 0,
     keyColorIndex: Int = 0,
     paletteStyle: Int = 0,
@@ -48,8 +49,35 @@ fun AppTheme(
         }
     }
 
-    CompositionLocalProvider(LocalDarkMode provides colorMode) {
-        MiuixTheme(controller = controller, content = content)
+    val couiController = remember(colorMode, keyColor, spec, style) {
+        io.github.suqi8.coui.kmp.theme.ThemeController(
+            colorSchemeMode = io.github.suqi8.coui.kmp.theme.ColorSchemeMode.entries.firstOrNull {
+                it.name == controllerModeName(colorMode)
+            } ?: io.github.suqi8.coui.kmp.theme.ColorSchemeMode.System,
+            keyColor = keyColor,
+            colorSpec = io.github.suqi8.coui.kmp.theme.ThemeColorSpec.entries.firstOrNull { it.name == spec.name } ?: io.github.suqi8.coui.kmp.theme.ThemeColorSpec.Spec2021,
+            paletteStyle = io.github.suqi8.coui.kmp.theme.ThemePaletteStyle.entries.firstOrNull { it.name == style.name } ?: io.github.suqi8.coui.kmp.theme.ThemePaletteStyle.Content,
+        )
+    }
+    // Both theme hosts stay in composition. Style changes only replace values and leaf widgets.
+    CompositionLocalProvider(LocalDarkMode provides colorMode, LocalUiStyle provides uiStyle) {
+        MiuixTheme(controller = controller) {
+            io.github.suqi8.coui.kmp.theme.COUITheme(controller = couiController) {
+                val colors = AppTheme.colorScheme
+                val selection = androidx.compose.foundation.text.selection.TextSelectionColors(
+                    colors.primary, colors.primary.copy(alpha = 0.3f),
+                )
+                val indication = if (uiStyle == UiStyle.Coui) io.github.suqi8.coui.kmp.utils.COUIIndication()
+                    else top.yukonga.miuix.kmp.utils.MiuixIndication()
+                CompositionLocalProvider(
+                    androidx.compose.foundation.text.selection.LocalTextSelectionColors provides selection,
+                    androidx.compose.foundation.LocalIndication provides indication,
+                    LocalContentColor provides colors.onSurface,
+                    top.yukonga.miuix.kmp.theme.LocalContentColor provides colors.onSurface,
+                    io.github.suqi8.coui.kmp.theme.LocalContentColor provides colors.onSurface,
+                ) { content() }
+            }
+        }
     }
 }
 
@@ -59,3 +87,51 @@ fun isInDarkTheme(): Boolean = when (LocalDarkMode.current) {
     2, 5 -> true
     else -> isSystemInDarkTheme()
 }
+
+private fun controllerModeName(mode: Int): String = when (mode) {
+    1 -> "Light"; 2 -> "Dark"; 3 -> "MonetSystem"; 4 -> "MonetLight"; 5 -> "MonetDark"; else -> "System"
+}
+
+/** Project tokens. Page / card / floating panel remain distinct in both design systems. */
+object AppTheme {
+    val colorScheme: AppColors
+        @Composable get() {
+            val m = MiuixTheme.colorScheme
+            val c = io.github.suqi8.coui.kmp.theme.COUITheme.colorScheme
+            return if (LocalUiStyle.current == UiStyle.Coui) AppColors(
+                c.backgroundWithCard, c.cardBackground, c.surface, c.labelPrimary,
+                c.labelSecondary, c.labelTertiary, c.disabledNeutral, c.primary,
+                c.onPrimary, c.containerTheme, c.labelOnColor, c.secondaryContainer,
+                c.error, c.errorTextBg, c.onError, c.error, c.outline,
+            ) else AppColors(m.surface, m.surfaceContainer, m.background, m.onSurface,
+                m.onSurfaceVariantSummary, m.onSurfaceVariantActions, m.disabledOnSurface,
+                m.primary, m.onPrimary, m.primaryContainer, m.onPrimaryContainer,
+                m.secondaryContainer, m.error, m.error.copy(alpha = 0.12f), m.onError, m.error, m.outline)
+        }
+    val textStyles: AppTextStyles
+        @Composable get() {
+            val m = MiuixTheme.textStyles
+            val c = io.github.suqi8.coui.kmp.theme.COUITheme.textStyles
+            return if (LocalUiStyle.current == UiStyle.Coui) AppTextStyles(c.displayS, c.bodyXL, c.bodyM, c.bodyS, c.buttonL)
+                else AppTextStyles(m.title1, m.body1, m.body2, m.footnote1, m.button)
+        }
+}
+data class AppColors(
+    val pageBackground: Color, val cardBackground: Color, val panelBackground: Color,
+    val primaryText: Color, val secondaryText: Color, val tertiaryText: Color, val disabledText: Color,
+    val primary: Color, val onPrimary: Color, val primaryContainer: Color, val onPrimaryContainer: Color,
+    val secondaryContainer: Color, val error: Color, val errorContainer: Color,
+    val onError: Color, val onErrorContainer: Color, val outline: Color,
+) {
+    val surface get() = pageBackground
+    val surfaceContainer get() = cardBackground
+    val onSurface get() = primaryText
+    val onBackground get() = primaryText
+    val onSurfaceVariantSummary get() = secondaryText
+    val onSurfaceVariantActions get() = tertiaryText
+}
+data class AppTextStyles(val title1: androidx.compose.ui.text.TextStyle,
+    val body1: androidx.compose.ui.text.TextStyle, val body2: androidx.compose.ui.text.TextStyle,
+    val footnote1: androidx.compose.ui.text.TextStyle, val button: androidx.compose.ui.text.TextStyle)
+
+val LocalContentColor = androidx.compose.runtime.staticCompositionLocalOf { Color.Black }

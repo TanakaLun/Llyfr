@@ -156,7 +156,10 @@ class BackupService(
         if (overwriteSettings) {
             files[SETTINGS_FILE]?.let { data ->
                 runCatching {
-                    applySettings(json.decodeFromString<BackupSettingsWrapper>(data.decodeToString()).settings)
+                    val settings = json.decodeFromString<BackupSettingsWrapper>(data.decodeToString()).settings
+                    withContext(Dispatchers.Main) {
+                        androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot { applySettings(settings) }
+                    }
                 }
             }
         }
@@ -175,6 +178,8 @@ class BackupService(
     }
 
     private fun exportSettings(): BackupSettings = BackupSettings(
+        uiStyle = settingsStore.uiStyle.id,
+        couiMaterialBlur = settingsStore.couiMaterialBlur,
         colorMode = settingsStore.colorMode,
         keyColorIndex = settingsStore.keyColorIndex,
         paletteStyle = settingsStore.paletteStyle,
@@ -192,6 +197,8 @@ class BackupService(
     )
 
     private fun applySettings(s: BackupSettings) {
+        settingsStore.updateUiStyle(io.github.tanakalun.llyfr.ui.UiStyle.parse(s.uiStyle))
+        settingsStore.updateCouiMaterialBlur(s.couiMaterialBlur)
         settingsStore.updateColorMode(s.colorMode)
         settingsStore.updateKeyColorIndex(s.keyColorIndex)
         settingsStore.updatePaletteStyle(s.paletteStyle)

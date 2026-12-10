@@ -84,28 +84,28 @@ import io.github.tanakalun.llyfr.ui.navigation.Route
 import io.github.tanakalun.llyfr.data.model.ContentSegment
 import io.github.tanakalun.llyfr.data.settings.SettingsStore
 import io.github.tanakalun.llyfr.ui.highlightCode
-import io.github.tanakalun.llyfr.ui.components.glass.AppIconButton
-import io.github.tanakalun.llyfr.ui.components.glass.LocalPageBackdrop
-import io.github.tanakalun.llyfr.ui.components.glass.AppTopAppBar
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
-import io.github.tanakalun.llyfr.ui.components.glass.rememberSurfaceBackdrop
+import io.github.tanakalun.llyfr.ui.components.AppIconButton
+import io.github.tanakalun.llyfr.ui.components.LocalPageBackdrop
+import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
+import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
+import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
-import top.yukonga.miuix.kmp.basic.FloatingToolbar
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.basic.TextField
+import io.github.tanakalun.llyfr.ui.components.FloatingToolbar
+import io.github.tanakalun.llyfr.ui.components.Icon
+import io.github.tanakalun.llyfr.ui.components.IconButton
+import io.github.tanakalun.llyfr.ui.components.Scaffold
+import io.github.tanakalun.llyfr.ui.components.Text
+import io.github.tanakalun.llyfr.ui.components.TextButton
+import io.github.tanakalun.llyfr.ui.components.TextField
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.AddCircle
 import top.yukonga.miuix.kmp.icon.extended.Delete
 import top.yukonga.miuix.kmp.icon.extended.Lock
 import top.yukonga.miuix.kmp.icon.glass.Ok
 import top.yukonga.miuix.kmp.icon.extended.Unlock
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.theme.LocalContentColor
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
+import io.github.tanakalun.llyfr.ui.AppTheme
+import io.github.tanakalun.llyfr.ui.LocalContentColor
 
 @OptIn(ExperimentalRichTextApi::class)
 @Composable
@@ -265,8 +265,8 @@ fun NoteEditorPage(
                     ),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    val defaultSwatch = MiuixTheme.colorScheme.surfaceContainer
-                    val outlineColor = MiuixTheme.colorScheme.outline
+                    val defaultSwatch = AppTheme.colorScheme.surfaceContainer
+                    val outlineColor = AppTheme.colorScheme.outline
                     val swatchColors = remember(defaultSwatch) {
                         listOf(defaultSwatch) + io.github.tanakalun.llyfr.data.model.Note.COLORS.map { Color(it) }
                     }
@@ -281,7 +281,7 @@ fun NoteEditorPage(
                                     if (selected) {
                                         Modifier.border(
                                             width = 2.dp,
-                                            color = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                            color = AppTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                                             shape = CircleShape,
                                         )
                                     } else {
@@ -307,7 +307,7 @@ fun NoteEditorPage(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp),
-                    textStyle = MiuixTheme.textStyles.title1.copy(
+                    textStyle = AppTheme.textStyles.title1.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 22.sp,
                     ),
@@ -326,7 +326,7 @@ fun NoteEditorPage(
                     .weight(1f)
                     .padding(horizontal = 20.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(MiuixTheme.colorScheme.secondaryContainer)
+                    .background(AppTheme.colorScheme.secondaryContainer)
                     .padding(16.dp),
             ) {
                 val contentColor = LocalContentColor.current
@@ -344,7 +344,7 @@ fun NoteEditorPage(
                                     val focusRequester = remember { FocusRequester() }
                                     var textLayoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
                                     val uriHandler = LocalUriHandler.current
-                                    val linkColor = MiuixTheme.colorScheme.primary
+                                    val linkColor = AppTheme.colorScheme.primary
 
                                     val pendingFocusId = uiState.pendingFocusId
                                     LaunchedEffect(segment.id, segment.markdown) {
@@ -421,7 +421,7 @@ fun NoteEditorPage(
                                             lineHeight = 24.sp,
                                             color = contentColor,
                                         ),
-                                        cursorBrush = SolidColor(MiuixTheme.colorScheme.primary),
+                                        cursorBrush = SolidColor(AppTheme.colorScheme.primary),
                                         decorationBox = @Composable { innerTextField ->
                                             Box(
                                                 modifier = Modifier.fillMaxWidth(),
@@ -430,7 +430,7 @@ fun NoteEditorPage(
                                                 if (richState.annotatedString.isEmpty() && segments.size == 1) {
                                                     Text(
                                                         text = stringResource(R.string.start_writing),
-                                                        style = MiuixTheme.textStyles.body1.copy(
+                                                        style = AppTheme.textStyles.body1.copy(
                                                             fontSize = 16.sp,
                                                             lineHeight = 24.sp,
                                                             color = contentColor.copy(alpha = 0.7f),
@@ -454,16 +454,16 @@ fun NoteEditorPage(
                                             .fillMaxWidth()
                                             .padding(vertical = 4.dp)
                                             .clip(RoundedCornerShape(12.dp))
-                                            .background(MiuixTheme.colorScheme.surfaceContainer)
+                                            .background(AppTheme.colorScheme.surfaceContainer)
                                             .padding(12.dp),
                                     ) {
                                         if (segment.language.isNotBlank()) {
                                             Text(
                                                 text = segment.language,
-                                                style = MiuixTheme.textStyles.footnote1.copy(
+                                                style = AppTheme.textStyles.footnote1.copy(
                                                     fontSize = 11.sp,
                                                 ),
-                                                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                                                color = AppTheme.colorScheme.onSurfaceVariantSummary,
                                                 modifier = Modifier.padding(bottom = 4.dp),
                                             )
                                         }
@@ -558,7 +558,7 @@ fun NoteEditorPage(
                     modifier = Modifier
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 8.dp),
-                    color = MiuixTheme.colorScheme.surfaceContainer,
+                    color = AppTheme.colorScheme.surfaceContainer,
                     cornerRadius = 20.dp,
                 ) {
                     Row(
@@ -658,14 +658,14 @@ private fun UnreadableNoteScaffold(
         ) {
             Text(
                 text = stringResource(R.string.note_unreadable_title),
-                style = MiuixTheme.textStyles.title1,
-                color = MiuixTheme.colorScheme.onSurface,
+                style = AppTheme.textStyles.title1,
+                color = AppTheme.colorScheme.onSurface,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.note_unreadable_hint),
-                style = MiuixTheme.textStyles.body1,
-                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                style = AppTheme.textStyles.body1,
+                color = AppTheme.colorScheme.onSurfaceVariantSummary,
             )
             Spacer(modifier = Modifier.height(24.dp))
             TextButton(
@@ -693,7 +693,7 @@ private fun FormatButton(
             text = label,
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium,
-            color = MiuixTheme.colorScheme.onSurface,
+            color = AppTheme.colorScheme.onSurface,
         )
     }
 }
@@ -712,7 +712,7 @@ private fun FormatIconButton(
         Icon(
             imageVector = MiuixIcons.AddCircle,
             contentDescription = description,
-            tint = MiuixTheme.colorScheme.onSurface,
+            tint = AppTheme.colorScheme.onSurface,
         )
     }
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_style">UI スタイル</string>
+    <string name="coui_material_none">なし</string>
+    <string name="coui_material_blur">COUI マテリアルぼかし</string>
+</resources>

@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
             }
 
             AppTheme(
+                uiStyle = SettingsStore.uiStyle,
                 colorMode = colorMode,
                 keyColorIndex = SettingsStore.keyColorIndex,
                 paletteStyle = SettingsStore.paletteStyle,

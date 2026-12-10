@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.AppTheme
 import io.github.tanakalun.llyfr.ui.isInDarkTheme
 import kotlin.math.floor
 
@@ -36,7 +36,7 @@ fun BgEffectBackground(
     Box(
         modifier = modifier,
     ) {
-        val surface = MiuixTheme.colorScheme.surface
+        val surface = AppTheme.colorScheme.surface
         val deviceType = DeviceType.PHONE
         val isDarkTheme = isInDarkTheme()
         val painter = remember(isOs3Effect) { BgEffectPainter(isOs3Effect) }

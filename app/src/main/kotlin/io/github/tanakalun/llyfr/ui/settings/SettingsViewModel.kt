@@ -163,6 +163,9 @@ class SettingsViewModel(
         _uiState.update { it.copy(backupDialog = BackupDialogState.None) }
     }
 
+    fun updateUiStyle(value: io.github.tanakalun.llyfr.ui.UiStyle) = SettingsStore.updateUiStyle(value)
+    fun updateCouiMaterialBlur(value: Boolean) = SettingsStore.updateCouiMaterialBlur(value)
+
     fun updateColorMode(value: Int) = SettingsStore.updateColorMode(value)
     fun updateKeyColorIndex(value: Int) = SettingsStore.updateKeyColorIndex(value)
     fun updatePaletteStyle(value: Int) = SettingsStore.updatePaletteStyle(value)

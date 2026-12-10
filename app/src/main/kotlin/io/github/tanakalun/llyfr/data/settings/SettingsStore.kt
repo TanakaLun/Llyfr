@@ -1,5 +1,6 @@
 package io.github.tanakalun.llyfr.data.settings
 
+import io.github.tanakalun.llyfr.ui.UiStyle
 import android.app.LocaleManager
 import android.content.Context
 import android.content.SharedPreferences
@@ -50,6 +51,11 @@ object SettingsStore {
     private lateinit var prefs: SharedPreferences
     private var initialized = false
 
+    var uiStyle by mutableStateOf(UiStyle.Miuix)
+        private set
+    var couiMaterialBlur by mutableStateOf(true)
+        private set
+
     var colorMode by mutableIntStateOf(0)
         private set
     var keyColorIndex by mutableIntStateOf(0)
@@ -89,6 +95,9 @@ object SettingsStore {
     fun init(context: Context) {
         if (initialized) return
         prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        uiStyle = UiStyle.parse(prefs.getString("uiStyle", null))
+        couiMaterialBlur = prefs.getBoolean("couiMaterialBlur", true)
+        initialized = true
         colorMode = prefs.getInt(KEY_COLOR_MODE, 0)
         keyColorIndex = prefs.getInt(KEY_KEY_COLOR_INDEX, 0)
         paletteStyle = prefs.getInt(KEY_PALETTE_STYLE, 0)
@@ -113,6 +122,16 @@ object SettingsStore {
 swipeBackEnabled = prefs.getBoolean(KEY_SWIPE_BACK, false)
         reminderNotifStyle = prefs.getInt(KEY_REMINDER_NOTIF_STYLE, 0)
         language = prefs.getInt(KEY_LANGUAGE, LANG_SYSTEM)
+    }
+
+    fun updateUiStyle(value: UiStyle) {
+        uiStyle = value
+        prefs.edit().putString("uiStyle", value.id).apply()
+    }
+
+    fun updateCouiMaterialBlur(value: Boolean) {
+        couiMaterialBlur = value
+        prefs.edit().putBoolean("couiMaterialBlur", value).apply()
     }
 
     fun updateColorMode(value: Int) {

@@ -109,6 +109,10 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.coui.ui)
+    implementation(libs.coui.preference)
+    implementation(libs.coui.blur)
+    implementation(libs.coui.icons)
     implementation(libs.core)
     implementation(libs.core.splashscreen)
     implementation(libs.miuix.ui)

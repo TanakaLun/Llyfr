@@ -27,14 +27,14 @@ import io.github.tanakalun.llyfr.LocalNavigator
 import io.github.tanakalun.llyfr.ui.util.adaptiveContentWindowInsets
 import io.github.tanakalun.llyfr.R
 import io.github.tanakalun.llyfr.LocalIsWideScreen
-import io.github.tanakalun.llyfr.ui.components.glass.AppTopAppBar
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
+import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
+import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
-import top.yukonga.miuix.kmp.basic.SmallTopAppBar
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.components.Scaffold
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
+import io.github.tanakalun.llyfr.ui.components.rememberAppBackdrop
+
+import io.github.tanakalun.llyfr.ui.AppTheme
 
 @Composable
 fun ImageViewerPage(
@@ -51,10 +51,7 @@ fun ImageViewerPage(
     val glass = isGlassEffectActive()
     // 全屏图片页以纯黑作为采样底，避免玻璃顶栏取到主题 surface 色。
     val backdrop = if (glass) {
-        rememberLayerBackdrop {
-            drawRect(Color.Black)
-            drawContent()
-        }
+        rememberAppBackdrop(Color.Black)
     } else {
         null
     }
@@ -62,33 +59,11 @@ fun ImageViewerPage(
     Scaffold(
         contentWindowInsets = adaptiveContentWindowInsets(isWideScreen),
         topBar = {
-            if (glass) {
-                AppTopAppBar(
-                    title = "",
-                    backdrop = backdrop,
-                    large = false,
-                    defaultWindowInsetsPadding = !isWideScreen,
-                    navigationIcon = {
-                        BackNavigationIcon(
-                            onClick = { navigator.pop() },
-                            tint = Color.White,
-                        )
-                    },
-                )
-            } else {
-                SmallTopAppBar(
-                    title = "",
-                    color = Color.Black,
-                    titleColor = Color.White,
-                    defaultWindowInsetsPadding = !isWideScreen,
-                    navigationIcon = {
-                        BackNavigationIcon(
-                            onClick = { navigator.pop() },
-                            tint = Color.White,
-                        )
-                    },
-                )
-            }
+            AppTopAppBar(
+                title = "", backdrop = backdrop, large = false,
+                color = Color.Black, defaultWindowInsetsPadding = !isWideScreen,
+                navigationIcon = { BackNavigationIcon(onClick = { navigator.pop() }, tint = Color.White) },
+            )
         },
     ) { scaffoldPadding ->
         Box(

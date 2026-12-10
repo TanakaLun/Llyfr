@@ -13,11 +13,11 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.tanakalun.llyfr.core.PowerSaveModeTracker
 import io.github.tanakalun.llyfr.data.settings.SettingsStore
-import io.github.tanakalun.llyfr.ui.components.glass.AppIconButton
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.AppIconButton
+import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
+import io.github.tanakalun.llyfr.ui.components.Icon
+import io.github.tanakalun.llyfr.ui.components.IconButton
+import io.github.tanakalun.llyfr.ui.components.ScrollBehavior
 import top.yukonga.miuix.kmp.blur.BlendColorEntry
 import top.yukonga.miuix.kmp.blur.BlurDefaults
 import top.yukonga.miuix.kmp.blur.LayerBackdrop
@@ -29,101 +29,13 @@ import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.glass.ChevronBackward
 import top.yukonga.miuix.kmp.icon.extended.Back
-import top.yukonga.miuix.kmp.theme.MiuixTheme
-
-object AppBlur {
-    const val RADIUS = 18f
-    const val SURFACE_ALPHA = 0.7f
-    const val PROGRESSIVE_RADIUS = 10f
-    const val PROGRESSIVE_SURFACE_ALPHA = 0.3f
-
-    const val NAVBAR_RADIUS = 25f
-    const val NAVBAR_SURFACE_ALPHA = 0.8f
-    const val NAVBAR_FLOATING_SURFACE_ALPHA = 0.6f
-
-    const val STYLE_GAUSSIAN = 0
-    const val STYLE_PROGRESSIVE = 1
-
-    @Composable
-    fun barBlurActive(backdrop: LayerBackdrop?): Boolean =
-        SettingsStore.materialEffect == SettingsStore.EFFECT_BLUR && backdrop != null && !isPowerSave()
-}
-
-@Composable
-fun isPowerSave(): Boolean =
-    PowerSaveModeTracker.isPowerSaveMode.collectAsState().value
-
-/** 兼容旧调用点：返回内容采样层（glass / blur 都可用，无质感时为 null）。 */
-@Composable
-fun rememberBlurBackdrop(): LayerBackdrop? {
-    val powerSave by PowerSaveModeTracker.isPowerSaveMode.collectAsState()
-    if (SettingsStore.materialEffect == SettingsStore.EFFECT_NONE || powerSave || !isRuntimeShaderSupported()) return null
-    val surfaceColor = MiuixTheme.colorScheme.surface
-    return rememberLayerBackdrop {
-        drawRect(surfaceColor)
-        drawContent()
-    }
-}
-
-@Composable
-fun BlurredBar(
-    backdrop: LayerBackdrop?,
-    blurActive: Boolean = backdrop != null,
-    scrollBehavior: ScrollBehavior? = null,
-    content: @Composable () -> Unit,
-) {
-    val enabled = blurActive && backdrop != null &&
-        SettingsStore.materialEffect == SettingsStore.EFFECT_BLUR && !isPowerSave()
-    val isProgressive = enabled && SettingsStore.blurStyle == AppBlur.STYLE_PROGRESSIVE
-    val barBackgroundColor = MiuixTheme.colorScheme.surface
-
-    Box(
-        modifier = if (enabled && !isProgressive) {
-            Modifier.textureBlur(
-                backdrop = backdrop,
-                shape = RectangleShape,
-                blurRadius = AppBlur.RADIUS,
-                colors = BlurDefaults.blurColors(
-                    blendColors = listOf(
-                        BlendColorEntry(color = barBackgroundColor.copy(AppBlur.SURFACE_ALPHA)),
-                    ),
-                ),
-            )
-        } else {
-            Modifier
-        },
-    ) {
-        if (isProgressive) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .graphicsLayer {
-                        alpha = scrollBehavior?.state
-                            ?.let { (-it.contentOffset / 48.dp.toPx()).coerceIn(0f, 1f) }
-                            ?: 1f
-                    }
-                    .progressiveTextureBlur(
-                        backdrop = backdrop,
-                        shape = RectangleShape,
-                        gradient = ProgressiveBlur.Top.copy(curve = 2.2f),
-                        blurRadius = AppBlur.PROGRESSIVE_RADIUS,
-                        colors = BlurDefaults.blurColors(
-                            blendColors = listOf(
-                                BlendColorEntry(color = barBackgroundColor.copy(AppBlur.PROGRESSIVE_SURFACE_ALPHA)),
-                            ),
-                        ),
-                    ),
-            )
-        }
-        content()
-    }
-}
+import io.github.tanakalun.llyfr.ui.AppTheme
 
 @Composable
 fun BackNavigationIcon(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = MiuixTheme.colorScheme.onBackground,
+    tint: Color = AppTheme.colorScheme.onBackground,
 ) {
     if (isGlassEffectActive()) {
         AppIconButton(
@@ -131,7 +43,7 @@ fun BackNavigationIcon(
             contentDescription = null,
             onClick = onClick,
             modifier = modifier,
-            tint = MiuixTheme.colorScheme.onSurface,
+            tint = AppTheme.colorScheme.onSurface,
         )
         return
     }

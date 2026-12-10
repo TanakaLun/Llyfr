@@ -32,6 +32,8 @@ data class BackupNote(
 
 @Serializable
 data class BackupSettings(
+    val uiStyle: String = "miuix",
+    val couiMaterialBlur: Boolean = true,
     val colorMode: Int = 0,
     val keyColorIndex: Int = 0,
     val paletteStyle: Int = 0,

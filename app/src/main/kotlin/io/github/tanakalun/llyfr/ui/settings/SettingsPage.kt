@@ -33,17 +33,17 @@ import io.github.tanakalun.llyfr.ui.util.openNotificationSettings
 import io.github.tanakalun.llyfr.LocalIsWideScreen
 import io.github.tanakalun.llyfr.core.PowerSaveModeTracker
 import io.github.tanakalun.llyfr.data.settings.SettingsStore
-import io.github.tanakalun.llyfr.ui.components.glass.AppDropdownPreference
-import io.github.tanakalun.llyfr.ui.components.glass.AppTopAppBar
-import io.github.tanakalun.llyfr.ui.components.glass.rememberSurfaceBackdrop
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.components.AppDropdownPreference
+import io.github.tanakalun.llyfr.ui.components.AppTopAppBar
+import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
+import io.github.tanakalun.llyfr.ui.components.PreferenceGroup
+import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
+import io.github.tanakalun.llyfr.ui.components.Scaffold
+import io.github.tanakalun.llyfr.ui.components.SmallTitle
+import io.github.tanakalun.llyfr.ui.components.ArrowPreference
+import io.github.tanakalun.llyfr.ui.components.SwitchPreference
+import io.github.tanakalun.llyfr.ui.AppTheme
 import top.yukonga.miuix.kmp.theme.ThemeColorSpec
 import top.yukonga.miuix.kmp.theme.ThemePaletteStyle
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
@@ -114,7 +114,7 @@ fun SettingsPage(
     val isWideScreen = LocalIsWideScreen.current
     val backdrop = rememberSurfaceBackdrop()
     val powerSave by PowerSaveModeTracker.isPowerSaveMode.collectAsStateWithLifecycle()
-    val topAppBarScrollBehavior = MiuixScrollBehavior()
+    val topAppBarScrollBehavior = AppScrollBehavior()
     val ColorModeOptions = colorModeOptions()
     val KeyColorOptions = keyColorOptions()
     val LanguageOptions = languageOptions()
@@ -184,44 +184,60 @@ fun SettingsPage(
             ) {
                 item(key = "appearance") {
                     SmallTitle(text = stringResource(R.string.section_appearance))
-                    Card(
+                    PreferenceGroup(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                     ) {
-                        AppDropdownPreference(
+                        item { AppDropdownPreference(
+                            title = stringResource(R.string.ui_style),
+                            items = listOf("Miuix", "COUI"),
+                            selectedIndex = if (SettingsStore.uiStyle == io.github.tanakalun.llyfr.ui.UiStyle.Coui) 1 else 0,
+                            onSelectedIndexChange = { viewModel.updateUiStyle(if (it == 1) io.github.tanakalun.llyfr.ui.UiStyle.Coui else io.github.tanakalun.llyfr.ui.UiStyle.Miuix) },
+                        ) }
+                        item { AppDropdownPreference(
                             items = ColorModeOptions,
                             selectedIndex = colorMode,
                             title = stringResource(R.string.color_mode),
                             summary = stringResource(R.string.color_mode_summary),
                             onSelectedIndexChange = { viewModel.updateColorMode(it) },
-                        )
-                        AnimatedVisibility(visible = colorMode in 3..5) {
-                            AppDropdownPreference(
+                        ) }
+                        if (colorMode in 3..5) {
+                            item { AppDropdownPreference(
                                 items = KeyColorOptions,
                                 selectedIndex = keyColorIndex,
                                 title = stringResource(R.string.key_color),
                                 summary = stringResource(R.string.key_color_summary),
                                 onSelectedIndexChange = { viewModel.updateKeyColorIndex(it) },
-                            )
+                            ) }
                         }
-                        AnimatedVisibility(visible = colorMode in 3..5 && keyColorIndex > 0) {
-                            AppDropdownPreference(
+                        if (colorMode in 3..5 && keyColorIndex > 0) {
+                            item { AppDropdownPreference(
                                 items = PaletteStyleOptions,
                                 selectedIndex = paletteStyle,
                                 title = stringResource(R.string.palette_style),
                                 summary = stringResource(R.string.palette_style_summary),
                                 onSelectedIndexChange = { viewModel.updatePaletteStyle(it) },
-                            )
+                            ) }
                         }
-                        AnimatedVisibility(visible = colorMode in 3..5 && keyColorIndex > 0) {
-                            AppDropdownPreference(
+                        if (colorMode in 3..5 && keyColorIndex > 0) {
+                            item { AppDropdownPreference(
                                 items = ColorSpecOptions,
                                 selectedIndex = colorSpec,
                                 title = stringResource(R.string.color_spec),
                                 summary = stringResource(R.string.color_spec_summary),
                                 onSelectedIndexChange = { viewModel.updateColorSpec(it) },
-                            )
+                            ) }
                         }
-                        AppDropdownPreference(
+                        if (SettingsStore.uiStyle == io.github.tanakalun.llyfr.ui.UiStyle.Coui) {
+                            item { AppDropdownPreference(
+                                title = stringResource(R.string.material_effect),
+                                items = listOf(stringResource(R.string.coui_material_none), stringResource(R.string.coui_material_blur)),
+                                selectedIndex = if (SettingsStore.couiMaterialBlur) 1 else 0,
+                                onSelectedIndexChange = { viewModel.updateCouiMaterialBlur(it == 1) },
+                                enabled = !powerSave,
+                                summary = if (powerSave) stringResource(R.string.blur_effect_power_save) else null,
+                            ) }
+                        } else {
+                        item { AppDropdownPreference(
                             items = MaterialEffectOptions,
                             selectedIndex = materialEffect,
                             title = stringResource(R.string.material_effect),
@@ -232,86 +248,87 @@ fun SettingsPage(
                             },
                             onSelectedIndexChange = { viewModel.updateMaterialEffect(it) },
                             enabled = !powerSave,
-                        )
-                        AppDropdownPreference(
+                        ) }
+                        item { AppDropdownPreference(
                             items = BlurStyleOptions,
                             selectedIndex = blurStyle,
                             title = stringResource(R.string.blur_style),
                             summary = stringResource(R.string.blur_style_summary),
                             onSelectedIndexChange = { viewModel.updateBlurStyle(it) },
                             enabled = materialEffect == SettingsStore.EFFECT_BLUR && !powerSave,
-                        )
-                        AppDropdownPreference(
+                        ) }
+                        }
+                        item { AppDropdownPreference(
                             items = LanguageOptions,
                             selectedIndex = language,
                             title = stringResource(R.string.language),
                             summary = stringResource(R.string.language_summary),
                             onSelectedIndexChange = { viewModel.updateLanguage(it) },
-                        )
+                        ) }
                     }
                 }
 
                 item(key = "navigation") {
                     SmallTitle(text = stringResource(R.string.section_navigation))
-                    Card(
+                    PreferenceGroup(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                     ) {
-                        SwitchPreference(
+                        item { SwitchPreference(
                             title = stringResource(R.string.floating_navbar),
                             summary = stringResource(R.string.floating_navbar_summary),
                             checked = useFloatingNavbar,
                             onCheckedChange = { viewModel.updateUseFloatingNavbar(it) },
-                        )
-                        SwitchPreference(
+                        ) }
+                        item { SwitchPreference(
                             title = stringResource(R.string.edge_swipe_back),
                             summary = stringResource(R.string.edge_swipe_back_summary),
                             checked = swipeBackEnabled,
                             onCheckedChange = { viewModel.updateSwipeBackEnabled(it) },
-                        )
-                        AnimatedVisibility(visible = useFloatingNavbar) {
-                            AppDropdownPreference(
+                        ) }
+                        if (useFloatingNavbar) {
+                            item { AppDropdownPreference(
                                 items = NavbarPositionOptions,
                                 selectedIndex = floatingNavbarPosition,
                                 title = stringResource(R.string.navbar_position),
                                 summary = stringResource(R.string.navbar_position_summary),
                                 onSelectedIndexChange = { viewModel.updateFloatingNavbarPosition(it) },
-                            )
+                            ) }
                         }
                     }
                 }
 
                 item(key = "notes") {
                     SmallTitle(text = stringResource(R.string.section_notes))
-                    Card(
+                    PreferenceGroup(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                     ) {
-                        SwitchPreference(
+                        item { SwitchPreference(
                             title = stringResource(R.string.search_bar),
                             summary = stringResource(R.string.search_bar_summary),
                             checked = showSearchBar,
                             onCheckedChange = { viewModel.updateShowSearchBar(it) },
-                        )
-                        SwitchPreference(
+                        ) }
+                        item { SwitchPreference(
                             title = stringResource(R.string.enter_creates_item),
                             summary = stringResource(R.string.enter_creates_item_summary),
                             checked = enterCreatesItem,
                             onCheckedChange = { viewModel.updateEnterCreatesItem(it) },
-                        )
-                        SwitchPreference(
+                        ) }
+                        item { SwitchPreference(
                             title = stringResource(R.string.code_block_wrap),
                             summary = stringResource(R.string.code_block_wrap_summary),
                             checked = codeBlockWrap,
                             onCheckedChange = { viewModel.updateCodeBlockWrap(it) },
-                        )
+                        ) }
                     }
                 }
 
                 item(key = "reminder") {
                     SmallTitle(text = stringResource(R.string.section_reminder))
-                    Card(
+                    PreferenceGroup(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                     ) {
-                        AppDropdownPreference(
+                        item { AppDropdownPreference(
                             items = listOf(
                                 stringResource(R.string.notif_style_normal),
                                 stringResource(R.string.notif_style_live),
@@ -320,64 +337,64 @@ fun SettingsPage(
                             title = stringResource(R.string.notif_style_title),
                             summary = stringResource(R.string.notif_style_summary),
                             onSelectedIndexChange = { viewModel.updateReminderNotifStyle(it) },
-                        )
-                        ArrowPreference(
+                        ) }
+                        item { ArrowPreference(
                             title = stringResource(R.string.notification_permission_title),
                             summary = stringResource(
                                 if (notificationsEnabled) R.string.permission_granted else R.string.permission_denied,
                             ),
                             onClick = { context.openNotificationSettings() },
-                        )
-                        ArrowPreference(
+                        ) }
+                        item { ArrowPreference(
                             title = stringResource(R.string.exact_alarm_title),
                             summary = stringResource(
                                 if (exactAlarmAllowed) R.string.permission_granted else R.string.permission_denied,
                             ),
                             onClick = { context.openExactAlarmSettings() },
-                        )
+                        ) }
                     }
                 }
 
                 item(key = "data") {
                     SmallTitle(text = stringResource(R.string.section_data))
-                    Card(
+                    PreferenceGroup(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                     ) {
-                        SwitchPreference(
+                        item { SwitchPreference(
                             title = stringResource(R.string.encrypt_notes),
                             summary = stringResource(R.string.encrypt_notes_summary),
                             checked = encryptNotes,
                             onCheckedChange = { viewModel.updateEncryptNotes(it) },
-                        )
-                        SwitchPreference(
+                        ) }
+                        item { SwitchPreference(
                             title = stringResource(R.string.save_on_back),
                             summary = stringResource(R.string.save_on_back_summary),
                             checked = saveOnBack,
                             onCheckedChange = { viewModel.updateSaveOnBack(it) },
-                        )
-                        ArrowPreference(
+                        ) }
+                        item { ArrowPreference(
                             title = stringResource(R.string.export_data),
                             summary = stringResource(R.string.export_data_summary),
                             onClick = onExportClick,
-                        )
-                        ArrowPreference(
+                        ) }
+                        item { ArrowPreference(
                             title = stringResource(R.string.import_data),
                             summary = stringResource(R.string.import_data_summary),
                             onClick = onImportClick,
-                        )
+                        ) }
                     }
                 }
 
                 item(key = "about") {
                     SmallTitle(text = stringResource(R.string.section_other))
-                    Card(
+                    PreferenceGroup(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                     ) {
-                        ArrowPreference(
+                        item { ArrowPreference(
                             title = stringResource(R.string.about),
                             summary = stringResource(R.string.about_summary),
                             onClick = onAboutClick,
-                        )
+                        ) }
                     }
                 }
             }

@@ -27,11 +27,11 @@ import io.github.tanakalun.llyfr.R
 import io.github.tanakalun.llyfr.core.AppViewModelFactory
 import io.github.tanakalun.llyfr.LocalIsWideScreen
 import io.github.tanakalun.llyfr.data.settings.SettingsStore
-import io.github.tanakalun.llyfr.ui.components.glass.AppNavigationBar
-import io.github.tanakalun.llyfr.ui.components.glass.LocalPageBackdrop
-import io.github.tanakalun.llyfr.ui.components.glass.isBlurEffectActive
-import io.github.tanakalun.llyfr.ui.components.glass.isGlassEffectActive
-import io.github.tanakalun.llyfr.ui.components.glass.rememberSurfaceBackdrop
+import io.github.tanakalun.llyfr.ui.components.AppMainNavigationBar
+import io.github.tanakalun.llyfr.ui.components.LocalPageBackdrop
+import io.github.tanakalun.llyfr.ui.components.isBlurEffectActive
+import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
+import io.github.tanakalun.llyfr.ui.components.rememberSurfaceBackdrop
 import io.github.tanakalun.llyfr.ui.notes.NotesListPage
 import io.github.tanakalun.llyfr.ui.settings.BackupDialogState
 import io.github.tanakalun.llyfr.ui.settings.BusyDialog
@@ -41,25 +41,25 @@ import io.github.tanakalun.llyfr.ui.settings.ImportConfirmDialog
 import io.github.tanakalun.llyfr.ui.settings.ImportPasswordDialog
 import io.github.tanakalun.llyfr.ui.settings.SettingsPage
 import io.github.tanakalun.llyfr.ui.settings.SettingsViewModel
-import io.github.tanakalun.llyfr.ui.util.AppBlur
-import io.github.tanakalun.llyfr.ui.util.isPowerSave
+import io.github.tanakalun.llyfr.ui.components.miuix.AppBlur
+import io.github.tanakalun.llyfr.ui.components.miuix.isPowerSave
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.FloatingNavigationBar
 import top.yukonga.miuix.kmp.basic.FloatingNavigationBarItem
-import top.yukonga.miuix.kmp.basic.FloatingToolbarDefaults
+import io.github.tanakalun.llyfr.ui.components.FloatingToolbarDefaults
 import top.yukonga.miuix.kmp.basic.NavigationBar
 import top.yukonga.miuix.kmp.basic.NavigationBarItem
-import top.yukonga.miuix.kmp.basic.NavigationItem
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.SnackbarDuration
-import top.yukonga.miuix.kmp.basic.SnackbarHost
-import top.yukonga.miuix.kmp.basic.SnackbarHostState
+import io.github.tanakalun.llyfr.ui.components.NavigationItem
+import io.github.tanakalun.llyfr.ui.components.Scaffold
+import io.github.tanakalun.llyfr.ui.components.SnackbarDuration
+import io.github.tanakalun.llyfr.ui.components.SnackbarHost
+import io.github.tanakalun.llyfr.ui.components.SnackbarHostState
 import top.yukonga.miuix.kmp.blur.BlendColorEntry
 import top.yukonga.miuix.kmp.blur.BlurDefaults
-import top.yukonga.miuix.kmp.blur.LayerBackdrop
-import top.yukonga.miuix.kmp.blur.layerBackdrop
+import io.github.tanakalun.llyfr.ui.components.AppBackdrop
+import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import top.yukonga.miuix.kmp.blur.textureBlur
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.tanakalun.llyfr.ui.AppTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -81,7 +81,7 @@ fun Home(
     val backdrop = rememberSurfaceBackdrop()
     val blurActive = isBlurEffectActive() && backdrop != null
     val glassActive = isGlassEffectActive()
-    val barColor = if (blurActive) Color.Transparent else MiuixTheme.colorScheme.surface
+    val barColor = if (blurActive) Color.Transparent else AppTheme.colorScheme.surface
     val snackbarHostState = remember { SnackbarHostState() }
 
     val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
@@ -117,25 +117,10 @@ fun Home(
             bottomBar = {
                 // 宽屏由左侧 rail 承担导航，隐藏底部导航条
                 if (!isWideScreen) {
-                    if (glassActive) {
-                        AppNavigationBar(
-                            items = navigationItems,
-                            selectedIndex = mainPagerState.selectedPage,
-                            onSelect = { mainPagerState.animateToPage(it) },
-                            backdrop = backdrop,
-                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                        )
-                    } else {
-                        NavigationBarSection(
-                            navigationItems = navigationItems,
-                            mainPagerState = mainPagerState,
-                            backdrop = backdrop,
-                            blurActive = blurActive,
-                            barColor = barColor,
-                            useFloating = SettingsStore.useFloatingNavbar,
-                            floatingPosition = SettingsStore.floatingNavbarPosition,
-                        )
-                    }
+                    AppMainNavigationBar(
+                        items = navigationItems, selectedIndex = mainPagerState.selectedPage,
+                        onSelect = mainPagerState::animateToPage, backdrop = backdrop,
+                    )
                 }
             },
         ) { innerPadding ->
@@ -203,82 +188,3 @@ fun Home(
     }
 }
 
-@Composable
-private fun NavigationBarSection(
-    navigationItems: List<NavigationItem>,
-    mainPagerState: MainPagerState,
-    backdrop: LayerBackdrop?,
-    blurActive: Boolean,
-    barColor: Color,
-    useFloating: Boolean,
-    floatingPosition: Int,
-) {
-    if (useFloating) {
-        val floatingColor = if (blurActive) Color.Transparent else MiuixTheme.colorScheme.surfaceContainer
-        val floatingShape = RoundedCornerShape(FloatingToolbarDefaults.CornerRadius)
-        FloatingNavigationBar(
-            color = floatingColor,
-            horizontalAlignment = when (floatingPosition) {
-                1 -> Alignment.Start
-                2 -> Alignment.End
-                else -> Alignment.CenterHorizontally
-            },
-            modifier = if (blurActive && backdrop != null) {
-                Modifier.textureBlur(
-                    backdrop = backdrop,
-                    shape = floatingShape,
-                    blurRadius = AppBlur.NAVBAR_RADIUS,
-                    colors = BlurDefaults.blurColors(
-                        blendColors = listOf(
-                            BlendColorEntry(
-                                color = MiuixTheme.colorScheme.surfaceContainer.copy(AppBlur.NAVBAR_FLOATING_SURFACE_ALPHA),
-                            ),
-                        ),
-                    ),
-                )
-            } else {
-                Modifier
-            },
-        ) {
-            navigationItems.forEachIndexed { index, item ->
-                FloatingNavigationBarItem(
-                    selected = mainPagerState.selectedPage == index,
-                    onClick = { mainPagerState.animateToPage(index) },
-                    icon = item.icon,
-                    label = item.label,
-                )
-            }
-        }
-        return
-    }
-
-    Box(
-        modifier = if (blurActive && backdrop != null) {
-            Modifier.textureBlur(
-                backdrop = backdrop,
-                shape = RectangleShape,
-                blurRadius = AppBlur.NAVBAR_RADIUS,
-                colors = BlurDefaults.blurColors(
-                    blendColors = listOf(
-                        BlendColorEntry(color = MiuixTheme.colorScheme.surface.copy(AppBlur.NAVBAR_SURFACE_ALPHA)),
-                    ),
-                ),
-            )
-        } else {
-            Modifier
-        },
-    ) {
-        NavigationBar(
-            color = barColor,
-        ) {
-            navigationItems.forEachIndexed { index, item ->
-                NavigationBarItem(
-                    selected = mainPagerState.selectedPage == index,
-                    onClick = { mainPagerState.animateToPage(index) },
-                    icon = item.icon,
-                    label = item.label,
-                )
-            }
-        }
-    }
-}

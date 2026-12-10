@@ -100,7 +100,6 @@
     <!-- Import dialog -->
     <string name="import_dialog_title">匯入資料</string>
     <plurals name="import_dialog_found">
-        <item quantity="one">發現 %1$d 則筆記。是否同時覆寫設定偏好？</item>
         <item quantity="other">發現 %1$d 則筆記。是否同時覆寫設定偏好？</item>
     </plurals>
     <string name="import_notes_settings">筆記 + 設定</string>
@@ -158,12 +157,10 @@
 
     <!-- Snackbar / export -->
     <plurals name="export_success">
-        <item quantity="one">成功匯出 %1$d 位元組</item>
         <item quantity="other">成功匯出 %1$d 位元組</item>
     </plurals>
     <string name="export_failed">匯出失敗：%1$s — 完整日誌位於 %2$s</string>
     <plurals name="imported_notes">
-        <item quantity="one">已匯入 %1$d 則筆記</item>
         <item quantity="other">已匯入 %1$d 則筆記</item>
     </plurals>
 

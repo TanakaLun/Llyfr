@@ -100,7 +100,6 @@
     <!-- Import dialog -->
     <string name="import_dialog_title">データのインポート</string>
     <plurals name="import_dialog_found">
-        <item quantity="one">%1$d 件のメモが見つかりました。設定の上書きも行いますか？</item>
         <item quantity="other">%1$d 件のメモが見つかりました。設定の上書きも行いますか？</item>
     </plurals>
     <string name="import_notes_settings">メモ + 設定</string>
@@ -158,12 +157,10 @@
 
     <!-- Snackbar / export -->
     <plurals name="export_success">
-        <item quantity="one">%1$d バイトをエクスポートしました</item>
         <item quantity="other">%1$d バイトをエクスポートしました</item>
     </plurals>
     <string name="export_failed">エクスポート失敗：%1$s — フルログ：%2$s</string>
     <plurals name="imported_notes">
-        <item quantity="one">%1$d 件のメモをインポートしました</item>
         <item quantity="other">%1$d 件のメモをインポートしました</item>
     </plurals>
 

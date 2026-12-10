@@ -59,7 +59,6 @@ import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import io.github.tanakalun.llyfr.ui.components.Card
 import io.github.tanakalun.llyfr.ui.components.CardColors
 import io.github.tanakalun.llyfr.ui.components.CardDefaults
-import io.github.tanakalun.llyfr.ui.components.FloatingActionButton
 import io.github.tanakalun.llyfr.ui.components.Icon
 import io.github.tanakalun.llyfr.ui.components.AppSearchField
 import io.github.tanakalun.llyfr.ui.components.rememberAppSearchState
@@ -107,7 +106,6 @@ fun NotesListPage(
     var showBatchDialog by remember { mutableStateOf(false) }
     var showNewDialog by remember { mutableStateOf(false) }
     var typeFilter by rememberSaveable { mutableIntStateOf(0) }
-    val glass = isGlassEffectActive()
 
     val backdrop = rememberSurfaceBackdrop()
     val topAppBarScrollBehavior = AppScrollBehavior()
@@ -386,7 +384,7 @@ AppDialogAction(
             }
 
             if (!selectionMode) {
-                if (glass) {
+
                     AppFloatingActionButton(
                         onClick = { showNewDialog = true },
                         backdrop = backdrop,
@@ -401,20 +399,7 @@ AppDialogAction(
                             tint = AppTheme.colorScheme.onSurface,
                         )
                     }
-                } else {
-                    FloatingActionButton(
-                        onClick = { showNewDialog = true },
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(end = 12.dp, bottom = bottomPadding + 12.dp),
-                    ) {
-                        Icon(
-                            imageVector = MiuixIcons.Glass.Add,
-                            contentDescription = stringResource(R.string.new_item),
-                            tint = AppTheme.colorScheme.onPrimary,
-                        )
-                    }
-                }
+
             }
         }
     }

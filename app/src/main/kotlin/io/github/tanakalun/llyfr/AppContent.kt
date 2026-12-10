@@ -47,11 +47,6 @@ import io.github.tanakalun.llyfr.ui.util.shouldShowSplitPane
 import io.github.tanakalun.llyfr.ui.util.RequestNotificationPermissionOnStart
 import io.github.tanakalun.llyfr.ui.viewer.ImageViewerPage
 import io.github.tanakalun.llyfr.ui.components.NavigationItem
-import top.yukonga.miuix.kmp.basic.NavigationRail
-import top.yukonga.miuix.kmp.basic.NavigationRailItem
-import top.yukonga.miuix.kmp.basic.NavigationRailValue
-import top.yukonga.miuix.kmp.basic.rememberNavigationRailState
-import top.yukonga.miuix.kmp.glass.GlassNavigationRailDefaults
 import io.github.tanakalun.llyfr.ui.components.AppBackdrop
 import io.github.tanakalun.llyfr.ui.components.layerBackdrop
 import top.yukonga.miuix.kmp.icon.MiuixIcons

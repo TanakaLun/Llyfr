@@ -58,7 +58,6 @@ import io.github.tanakalun.llyfr.data.settings.SettingsStore
 import io.github.tanakalun.llyfr.LocalNavigator
 import io.github.tanakalun.llyfr.ui.util.BackNavigationIcon
 import io.github.tanakalun.llyfr.ui.components.Checkbox
-import io.github.tanakalun.llyfr.ui.components.FloatingActionButton
 import io.github.tanakalun.llyfr.ui.components.Icon
 import io.github.tanakalun.llyfr.ui.components.AppScrollBehavior
 import io.github.tanakalun.llyfr.ui.components.Scaffold
@@ -72,7 +71,7 @@ import top.yukonga.miuix.kmp.icon.extended.Lock
 import top.yukonga.miuix.kmp.icon.glass.Add
 import top.yukonga.miuix.kmp.icon.glass.Ok
 import top.yukonga.miuix.kmp.icon.extended.Unlock
-import top.yukonga.miuix.kmp.squircle.squircleBackground
+import io.github.tanakalun.llyfr.ui.components.appRoundedBackground
 import io.github.tanakalun.llyfr.ui.components.AppButtonRole
 import io.github.tanakalun.llyfr.ui.components.AppDialog
 import io.github.tanakalun.llyfr.ui.components.AppDialogAction
@@ -122,7 +121,6 @@ fun ChecklistPage(
     var itemToDelete by remember { mutableStateOf<CheckItem?>(null) }
 
     val backdrop = rememberSurfaceBackdrop()
-    val glass = isGlassEffectActive()
     val topAppBarScrollBehavior = AppScrollBehavior()
 
 
@@ -168,7 +166,7 @@ fun ChecklistPage(
         },
         floatingActionButton = {
             if (!deleteMode && !readOnly) {
-                if (glass) {
+
                     AppFloatingActionButton(
                         onClick = { viewModel.addItem() },
                         backdrop = backdrop,
@@ -180,15 +178,7 @@ fun ChecklistPage(
                             tint = AppTheme.colorScheme.onSurface,
                         )
                     }
-                } else {
-                    FloatingActionButton(onClick = { viewModel.addItem() }) {
-                        Icon(
-                            imageVector = MiuixIcons.Glass.Add,
-                            contentDescription = stringResource(R.string.add_item),
-                            tint = AppTheme.colorScheme.onPrimary,
-                        )
-                    }
-                }
+
             }
         },
     ) { scaffoldPadding ->
@@ -310,7 +300,7 @@ AppDialogAction(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .squircleBackground(
+                            .appRoundedBackground(
                                 color = AppTheme.colorScheme.secondaryContainer,
                                 cornerRadius = 16.dp,
                             )

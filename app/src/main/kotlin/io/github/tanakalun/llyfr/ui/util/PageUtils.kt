@@ -18,14 +18,6 @@ import io.github.tanakalun.llyfr.ui.components.isGlassEffectActive
 import io.github.tanakalun.llyfr.ui.components.Icon
 import io.github.tanakalun.llyfr.ui.components.IconButton
 import io.github.tanakalun.llyfr.ui.components.ScrollBehavior
-import top.yukonga.miuix.kmp.blur.BlendColorEntry
-import top.yukonga.miuix.kmp.blur.BlurDefaults
-import top.yukonga.miuix.kmp.blur.LayerBackdrop
-import top.yukonga.miuix.kmp.blur.ProgressiveBlur
-import top.yukonga.miuix.kmp.blur.progressiveTextureBlur
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
-import top.yukonga.miuix.kmp.blur.textureBlur
-import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.glass.ChevronBackward
 import top.yukonga.miuix.kmp.icon.extended.Back

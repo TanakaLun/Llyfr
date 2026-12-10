@@ -248,7 +248,7 @@ fun AppIconButton(
     tint: Color = AppTheme.colorScheme.onSurface,
     enabled: Boolean = true,
 ) {
-    if (isGlassEffectActive()) {
+    if (isGlassEffectActive() && enabled) {
         GlassIconButton(
             onClick = { if (enabled) onClick() },
             modifier = modifier,
@@ -319,7 +319,7 @@ fun AppNavigationBar(
             items = items.map { GlassNavigationItem(it.icon, it.label) },
             selectedIndex = selectedIndex,
             onSelect = onSelect,
-            backdrop = backdrop.miuix,
+            backdrop = backdrop?.miuix,
             modifier = modifier,
             defaultWindowInsetsPadding = defaultWindowInsetsPadding,
             visible = visible,
@@ -625,7 +625,17 @@ fun AppDialogActions(actions: List<AppDialogAction>, modifier: Modifier = Modifi
         }
     } else {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            actions.forEach { action ->
+            val paired = actions.size == 2 || (actions.size == 3 && actions.count { it.role == AppButtonRole.Normal } == 1)
+            if (paired) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    actions.take(2).forEach { action ->
+                        AppDialogButton(action.text, action.onClick, Modifier.weight(1f), action.role)
+                    }
+                }
+                actions.drop(2).forEach { action ->
+                    AppDialogButton(action.text, action.onClick, Modifier.fillMaxWidth(), action.role)
+                }
+            } else actions.forEach { action ->
                 AppDialogButton(action.text, action.onClick, Modifier.fillMaxWidth(), action.role)
             }
         }

@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -85,11 +85,11 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.graphics.BlendMode as ComposeBlendMode
 
 @Composable
-internal fun MiuixAboutPage() {
+internal fun MiuixAboutPage(scrollState: LazyListState) {
     val navigator = LocalNavigator.current
     val isWideScreen = LocalIsWideScreen.current
     val topAppBarScrollBehavior = AppScrollBehavior()
-    val lazyListState = rememberLazyListState()
+    val lazyListState = scrollState
 
     val scrollProgress by remember {
         derivedStateOf {

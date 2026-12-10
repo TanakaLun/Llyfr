@@ -3,6 +3,7 @@ package io.github.tanakalun.llyfr.ui.components.coui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,7 +34,7 @@ import io.github.suqi8.coui.kmp.theme.COUITheme
 
 /** Version hero and grouped details follow the COUI example's ColorOS About layout. */
 @Composable
-internal fun CouiAboutPage(modifier: Modifier = Modifier) {
+internal fun CouiAboutPage(scrollState: LazyListState, modifier: Modifier = Modifier) {
     val navigator = LocalNavigator.current
     val uriHandler = LocalUriHandler.current
     val scroll = AppScrollBehavior()
@@ -44,7 +45,7 @@ internal fun CouiAboutPage(modifier: Modifier = Modifier) {
         topBar = { AppTopAppBar(stringResource(R.string.about), backdrop = null, scrollBehavior = scroll,
             large = !LocalIsWideScreen.current, navigationIcon = { BackNavigationIcon({ navigator.pop() }) }) },
     ) { padding ->
-        LazyColumn(modifier = Modifier.fillMaxSize().nestedScroll(scroll.nestedScrollConnection),
+        LazyColumn(state = scrollState, modifier = Modifier.fillMaxSize().nestedScroll(scroll.nestedScrollConnection),
             contentPadding = padding) {
             item(key = "hero") {
                 // Brand artwork deliberately keeps white lettering over the accent gradient.

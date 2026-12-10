@@ -5,11 +5,39 @@
 - [x] Migrate settings, navigation, notes, editors, overlays, viewer and licenses; design COUI About from example.
 - [x] Persist stable style ids and independent material choices; support legacy backup defaults and atomic UI import.
 - [x] Keep navigation and Scaffold content/slots stable across native container changes; add regression coverage.
-- [ ] GitHub Actions: Kotlin compilation, unit compatibility tests, lint and Debug APK.
-- [ ] GitHub Actions emulator: repeated switching with draft/query/filter/scroll/effect retention.
-- [ ] Review resolved dependencies and final residual direct-library scan.
+- [x] GitHub Actions: Kotlin compilation, unit compatibility tests, lint and Debug APK.
+- [x] GitHub Actions emulator: repeated switching with draft/query/filter/scroll/effect retention.
+- [x] Review resolved dependencies and final residual direct-library scan.
 
 Local Gradle builds are disabled at the user's request. All subsequent compilation runs on the
 `feat/dual-ui-stacks` GitHub Actions branch. CI iterations have found and corrected nullable
 Miuix Backdrop adapter issues and a missing dialog layout import. Passing compilation alone
 will not be described as successful visual or interaction verification.
+
+## Validation result
+
+Code revision: `637e840`. GitHub Actions run:
+https://github.com/TanakaLun/Llyfr/actions/runs/48488330681
+
+- Debug Kotlin compilation, Debug APK assembly and Android lint passed.
+- Three unit tests passed: stable preference identifiers and fallback, legacy backup defaults,
+  and independent material settings round-trip.
+- Lint reported no errors, 61 warnings and one hint.
+- API 35 Pixel 6 emulator: two instrumentation tests passed, zero failures or skips.
+  The real settings dropdown switched COUI → Miuix → COUI while keeping the settings page and
+  Activity instance; snapshot state and SharedPreferences agreed after each selection. Activity
+  recreation retained the choice. A separate nested-Scaffold regression switched six times and
+  retained draft/query/filter/list position with one load and no disposal during switching.
+- All four requested COUI Android artifacts resolved to 2.1.0. Compose UI/runtime resolved to
+  1.13.1; no unresolved runtime dependencies were reported.
+- Final business-page scan found no direct native component/theme/material dependencies.
+  Style-specific back icons, retained navigation engine and existing paging utilities are intentional.
+
+## Remaining manual verification
+
+No local device/emulator was used. Automated Activity recreation is not a process-restart test.
+The full visual and interaction matrix still needs device review: dark/dynamic/custom colors,
+material sampling and power-save fallback, wide-screen layouts, rich-text editing and saving,
+search/filter/selection flows, all dialogs and time pickers, back gestures, and end-to-end backup
+import refresh. The passing state tests cover shared container retention, not every editor's
+internal rich-text selection or every screen's appearance.
